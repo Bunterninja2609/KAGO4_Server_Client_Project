@@ -1,5 +1,9 @@
 import KAGO_framework.Config;
 import KAGO_framework.control.MainController;
+import my_project.view.ConnectionWindow;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class MainProgram {
 
@@ -11,7 +15,17 @@ public class MainProgram {
      * Der gesamte Prozess endet mit dem Erzeugen eines Objekts der Klasse "ProgramController", die sich im Paket "my_project > control"
      * befindet. Dort sollte deine Arbeit beginnen.
      */
+    static ConnectionWindow window;
+
+    static JFrame frame;
     public static void main (String[] args){
         MainController.startFramework();
+        window = new ConnectionWindow();
+        frame = new JFrame();
+        frame.setContentPane(window.getMainPane());
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setPreferredSize(new Dimension(500, 300));
+        frame.pack();
+        frame.setVisible(true);
     }
 }
