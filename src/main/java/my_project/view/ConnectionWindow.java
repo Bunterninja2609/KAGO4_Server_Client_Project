@@ -1,7 +1,13 @@
 package my_project.view;
 
+import KAGO_framework.control.MainController;
+import my_project.control.GameClient;
+import my_project.control.GameServer;
+
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.net.InetAddress;
 import java.net.*;
 
@@ -16,6 +22,10 @@ public class ConnectionWindow {
     private JTextField serverPortSelection;
     private JTextField clientPortField;
     private JTextField clientIpInputField;
+
+
+    private GameServer server;
+    private GameClient client;
     public ConnectionWindow(){
 
         try{
@@ -23,6 +33,20 @@ public class ConnectionWindow {
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);
         }
+        startButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MainController.startFramework();
+                server = new GameServer(Integer.parseInt(serverPortSelection.getText()));
+            }
+        });
+        joinButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MainController.startFramework();
+                client = new GameClient(clientIpInputField.getText(), Integer.parseInt(clientPortField.getText()));
+            }
+        });
     }
     private void displayServerIP() throws UnknownHostException {
         serverIpDisplay.setText(InetAddress.getLocalHost().getHostAddress());
