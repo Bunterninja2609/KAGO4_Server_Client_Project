@@ -1,36 +1,27 @@
 package my_project.control;
 
     /*
-     " " splits arguments from each other
-     "|" splits commands from each other
-     "/command"
-     |
-     |---> "spawnNo" --> "1234" Network ID
-     |                      |
-     |                      |--> "i" integer to synchronise
-     |                      |
-     |                      |--> "d" double to synchronise
-     |                      |
-     |                      |--> "s" string to synchronise
-     |                      |
-     |                      |-->"b" boolean to synchronise
-     |
-     |     //Synchronise Network Object ( client -> Sever -> All Clients)
-     |---> "syncNo" --> "1234" Network ID
-     |                      |
-     |                      |--> "i" integer to synchronise
-     |                      |
-     |                      |--> "d" double to synchronise
-     |                      |
-     |                      |--> "s" string to synchronise
-     |                      |
-     |                      |-->"b" boolean to synchronise
-     |
-     |
-     |---> ""
-     |
-     |---> ""
+     "@" splits commands from each other
+     ":" splits command from Data
      */
 public class Parser {
+    public static String[] parseInputIntoCommands(String input) {
+        String[] commands = input.split("@");
 
+        return commands;
+    }
+    public static void processCommands(String[] commands) {
+        for (String command : commands) {
+            processCommand(command);
+        }
+    }
+    public static void processCommand(String command) {
+        String[] tokens = command.split(":");
+        switch (tokens[0]) {
+            case "SYNC-NO":
+            case "SAY":
+            default:
+                break;
+        }
+    }
 }

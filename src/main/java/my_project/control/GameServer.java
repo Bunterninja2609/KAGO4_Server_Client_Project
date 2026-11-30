@@ -9,7 +9,6 @@ public class GameServer extends Server {
 
     @Override
     public void processNewConnection(String pClientIP, int pClientPort) {
-
     }
 
     @Override
