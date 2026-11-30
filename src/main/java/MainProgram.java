@@ -19,7 +19,7 @@ public class MainProgram {
 
     static JFrame frame;
     public static void main (String[] args){
-        MainController.startFramework();
+
         window = new ConnectionWindow();
         frame = new JFrame();
         frame.setContentPane(window.getMainPane());

@@ -9,6 +9,6 @@ public class GameClient extends Client {
 
     @Override
     public void processMessage(String pMessage) {
-
+        System.out.println("Client received: " + pMessage);
     }
 }
