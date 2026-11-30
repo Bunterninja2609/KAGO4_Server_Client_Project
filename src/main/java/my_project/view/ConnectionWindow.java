@@ -23,9 +23,9 @@ public class ConnectionWindow {
     private JTextField clientPortField;
     private JTextField clientIpInputField;
 
-
     private GameServer server;
     private GameClient client;
+
     public ConnectionWindow(){
 
         try{
@@ -37,14 +37,14 @@ public class ConnectionWindow {
             @Override
             public void actionPerformed(ActionEvent e) {
                 MainController.startFramework();
-                server = new GameServer(Integer.parseInt(serverPortSelection.getText()));
+                server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
             }
         });
         joinButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 MainController.startFramework();
-                client = new GameClient(clientIpInputField.getText(), Integer.parseInt(clientPortField.getText()));
+                client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }
         });
     }

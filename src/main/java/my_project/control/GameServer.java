@@ -9,15 +9,16 @@ public class GameServer extends Server {
 
     @Override
     public void processNewConnection(String pClientIP, int pClientPort) {
+        System.out.println("New connection from " + pClientIP + ":" + pClientPort);
     }
 
     @Override
     public void processMessage(String pClientIP, int pClientPort, String pMessage) {
-
+        System.out.println("[Server] " + pClientIP + ":" + pClientPort + ": " + pMessage);
     }
 
     @Override
     public void processClosingConnection(String pClientIP, int pClientPort) {
-
+        System.out.println("Closing connection from " + pClientIP + ":" + pClientPort);
     }
 }
