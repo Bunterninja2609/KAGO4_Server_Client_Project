@@ -5,7 +5,6 @@ import my_project.control.GameClient;
 import my_project.control.GameServer;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.InetAddress;
@@ -22,6 +21,13 @@ public class ConnectionWindow {
     private JTextField serverPortSelection;
     private JTextField clientPortField;
     private JTextField clientIpInputField;
+    private JSpinner spinner1;
+    private JSpinner spinner2;
+    private JSpinner spinner3;
+    private JSpinner spinner4;
+    private JSpinner spinner5;
+    private JSpinner spinner6;
+    private JSpinner spinner7;
 
     private GameServer server;
     private GameClient client;
@@ -38,6 +44,7 @@ public class ConnectionWindow {
             public void actionPerformed(ActionEvent e) {
                 MainController.startFramework();
                 server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
+                client = new GameClient(serverIpDisplay.getText(), Integer.parseInt(serverPortSelection.getText().trim()));
             }
         });
         joinButton.addActionListener(new ActionListener() {
