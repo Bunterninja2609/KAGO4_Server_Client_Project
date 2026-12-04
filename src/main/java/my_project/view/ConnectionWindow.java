@@ -28,6 +28,9 @@ public class ConnectionWindow {
     private JSpinner spinner5;
     private JSpinner spinner6;
     private JSpinner spinner7;
+    private JTextField PlayerNameTextField;
+    private JTextField sendMessage;
+    private JButton sendButton;
 
     private GameServer server;
     private GameClient client;
