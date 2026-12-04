@@ -1,4 +1,4 @@
-package my_project_server.control;
+package serverside.control;
 
 import KAGO_framework.control.ViewController;
 
@@ -39,6 +39,8 @@ public class ServerController {
      * was zu diesem Zeipunkt passieren muss.
      */
     public void startProgram() {
+        System.out.println("Starting program (Client)");
+
         System.out.println("Starting program (Server)");
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         //viewController.draw();

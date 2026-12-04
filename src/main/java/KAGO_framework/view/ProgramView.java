@@ -2,7 +2,7 @@ package KAGO_framework.view;
 
 import KAGO_framework.control.ViewController;
 import KAGO_framework.model.InteractiveGraphicalObject;
-import my_project_client.control.ProgramController;
+import clientside.control.ProgramController;
 import java.awt.event.MouseEvent;
 
 /**

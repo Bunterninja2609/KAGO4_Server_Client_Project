@@ -1,4 +1,4 @@
-package my_project_client;
+package clientside;
 
 /**
  * In dieser Klasse werden globale, statische Einstellungen verwaltet.

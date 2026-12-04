@@ -1,7 +1,7 @@
-package my_project_client.view;
+package general.view;
 
 import KAGO_framework.control.MainController;
-import my_project_client.Config;
+import clientside.Config;
 
 
 import javax.swing.*;
@@ -28,6 +28,9 @@ public class ConnectionWindow {
     private JSpinner spinner5;
     private JSpinner spinner6;
     private JSpinner spinner7;
+    private JTextField PlayerNameTextField;
+    private JTextField sendMessage;
+    private JButton sendButton;
 
     public ConnectionWindow(){
 

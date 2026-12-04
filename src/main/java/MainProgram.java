@@ -1,4 +1,5 @@
-import my_project_client.view.*;
+import clientside.view.*;
+import general.view.ConnectionWindow;
 
 import javax.swing.*;
 import java.awt.*;
