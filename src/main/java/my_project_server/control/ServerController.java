@@ -1,4 +1,4 @@
-package my_project.control;
+package my_project_server.control;
 
 import KAGO_framework.control.ViewController;
 
@@ -10,7 +10,7 @@ import KAGO_framework.control.ViewController;
  *   nicht geändert werden
  * - Zusätzliche Methoden sind natürlich gar kein Problem
  */
-public class ProgramController {
+public class ServerController {
 
     //Attribute
 
@@ -30,7 +30,7 @@ public class ProgramController {
      * der Klasse viewController. Diese wird als Parameter übergeben.
      * @param viewController das viewController-Objekt des Programms
      */
-    public ProgramController(ViewController viewController){
+    public ServerController(ViewController viewController){
         this.viewController = viewController;
     }
 
@@ -39,7 +39,7 @@ public class ProgramController {
      * was zu diesem Zeipunkt passieren muss.
      */
     public void startProgram() {
-
+        System.out.println("Starting program (Server)");
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         //viewController.draw();
     }

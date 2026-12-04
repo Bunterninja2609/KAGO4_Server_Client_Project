@@ -1,6 +1,4 @@
-import KAGO_framework.Config;
-import KAGO_framework.control.MainController;
-import my_project.view.ConnectionWindow;
+import my_project_client.view.*;
 
 import javax.swing.*;
 import java.awt.*;

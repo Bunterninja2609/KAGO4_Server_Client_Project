@@ -1,4 +1,4 @@
-package my_project.control;
+package my_project_client.control;
 
 import KAGO_framework.model.abitur.netz.Server;
 

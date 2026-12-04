@@ -1,4 +1,4 @@
-package my_project;
+package my_project_client;
 
 /**
  * In dieser Klasse werden globale, statische Einstellungen verwaltet.
@@ -16,5 +16,6 @@ public class Config {
 
     // Weitere Optionen für das Projekt
     public final static boolean useSound = true;
+    public static boolean IS_SERVER = false;
 
 }

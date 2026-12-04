@@ -1,8 +1,8 @@
-package my_project.view;
+package my_project_client.view;
 
 import KAGO_framework.control.MainController;
-import my_project.control.GameClient;
-import my_project.control.GameServer;
+import my_project_client.Config;
+
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -29,9 +29,6 @@ public class ConnectionWindow {
     private JSpinner spinner6;
     private JSpinner spinner7;
 
-    private GameServer server;
-    private GameClient client;
-
     public ConnectionWindow(){
 
         try{
@@ -43,15 +40,16 @@ public class ConnectionWindow {
             @Override
             public void actionPerformed(ActionEvent e) {
                 MainController.startFramework();
-                server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
-                client = new GameClient(serverIpDisplay.getText(), Integer.parseInt(serverPortSelection.getText().trim()));
+                Config.IS_SERVER = true;
+                //server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
+                //client = new GameClient(serverIpDisplay.getText(), Integer.parseInt(serverPortSelection.getText().trim()));
             }
         });
         joinButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 MainController.startFramework();
-                client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
+                //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }
         });
     }
