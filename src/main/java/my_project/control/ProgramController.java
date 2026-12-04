@@ -19,7 +19,8 @@ public class ProgramController {
     private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
     private GameServer server;
     private GameClient client;
-    
+    private GameManager gameManager;
+    private PreGameManager preGameManager;
 
 
     /**
