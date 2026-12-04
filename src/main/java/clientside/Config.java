@@ -17,5 +17,8 @@ public class Config {
     // Weitere Optionen für das Projekt
     public final static boolean useSound = true;
     public static boolean IS_SERVER = false;
+    public static String SERVER_IP = "localhost";
+    public static int serverPort = 0000;
+
 
 }

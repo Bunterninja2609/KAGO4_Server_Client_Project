@@ -21,6 +21,7 @@ public class ConnectionWindow {
     private JTextField serverPortSelection;
     private JTextField clientPortField;
     private JTextField clientIpInputField;
+
     private JSpinner spinner1;
     private JSpinner spinner2;
     private JSpinner spinner3;
@@ -28,6 +29,7 @@ public class ConnectionWindow {
     private JSpinner spinner5;
     private JSpinner spinner6;
     private JSpinner spinner7;
+
     private JTextField PlayerNameTextField;
     private JTextField sendMessage;
     private JButton sendButton;
@@ -42,8 +44,11 @@ public class ConnectionWindow {
         startButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                MainController.startFramework();
+                Config.SERVER_IP = serverIpDisplay.getText();
+                Config.serverPort = Integer.parseInt(serverPortSelection.getText());
                 Config.IS_SERVER = true;
+                MainController.startFramework();
+
                 //server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
                 //client = new GameClient(serverIpDisplay.getText(), Integer.parseInt(serverPortSelection.getText().trim()));
             }
@@ -51,6 +56,8 @@ public class ConnectionWindow {
         joinButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                Config.SERVER_IP = clientIpInputField.getText();
+                Config.serverPort = Integer.parseInt(clientPortField.getText());
                 MainController.startFramework();
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }

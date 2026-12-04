@@ -1,4 +1,3 @@
-import clientside.view.*;
 import general.view.ConnectionWindow;
 
 import javax.swing.*;

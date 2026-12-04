@@ -5,11 +5,13 @@ import KAGO_framework.model.abitur.netz.Server;
 public class GameServer extends Server {
     public GameServer(int pPort) {
         super(pPort);
+        System.out.println("Server started on port " + pPort);
     }
 
     @Override
     public void processNewConnection(String pClientIP, int pClientPort) {
         System.out.println("New connection from " + pClientIP + ":" + pClientPort);
+        send(pClientIP, pClientPort, "Connection Successful");
     }
 
     @Override
