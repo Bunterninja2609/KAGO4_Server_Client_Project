@@ -40,7 +40,12 @@ public class ProgramController {
 
     }
 
+    /**
+     * Diese Methode wird genau ein mal nach Programmstart aufgerufen. Hier sollte also alles geregelt werden,
+     * was zu diesem Zeipunkt passieren muss.
+     */
     public void startProgram() {
+
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         //viewController.draw();
     }
@@ -60,9 +65,5 @@ public class ProgramController {
      */
     public void updateProgram(double dt){
 
-    }
-
-    public Server getServer(){
-        return server;
     }
 }
