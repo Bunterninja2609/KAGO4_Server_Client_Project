@@ -1,4 +1,4 @@
-package my_project.model;
+package my_project_client.model;
 
 import java.awt.image.BufferedImage;
 

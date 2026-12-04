@@ -1,6 +1,11 @@
 package my_project_client.control;
 
 import KAGO_framework.control.ViewController;
+import my_project.control.GameClient;
+import my_project.control.GameServer;
+import my_project.model.GameManager;
+import my_project.model.PreGameManager;
+import my_project.view.ConnectionWindow;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -19,9 +24,9 @@ public class ProgramController {
     private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
     private GameServer server;
     private GameClient client;
-    private GameManager gameManager;
-    private PreGameManager preGameManager;
-
+    private ConnectionWindow connectionWindow;
+    private my_project.model.PreGameManager preGameManager;
+    private my_project.model.GameManager gameManager;
 
     /**
      * Konstruktor
@@ -32,6 +37,8 @@ public class ProgramController {
      */
     public ProgramController(ViewController viewController){
         this.viewController = viewController;
+        preGameManager = new PreGameManager(this);
+
     }
 
     /**
@@ -39,10 +46,18 @@ public class ProgramController {
      * was zu diesem Zeipunkt passieren muss.
      */
     public void startProgram() {
-        System.out.println("Starting program (Client)");
 
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         //viewController.draw();
+    }
+
+    /***
+     * Gets called by the PreGameManger after processing the pre game data and the clients
+     * @param gridSize int[2] with the width and height of the game grid
+     */
+    public void startGame(int[] gridSize){
+        gameManager = new GameManager(this, gridSize);
+        preGameManager = null;
     }
 
     /**
