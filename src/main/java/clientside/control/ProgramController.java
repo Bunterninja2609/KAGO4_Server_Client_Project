@@ -50,7 +50,7 @@ public class ProgramController {
      */
     public void startProgram() {
         System.out.println("Starting program (Client)");
-        client = new GameClient(Config.SERVER_IP, Config.serverPort);
+        client = new GameClient(Config.SERVER_IP, Config.SERVER_PORT);
 
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         viewController.draw(clientUI);

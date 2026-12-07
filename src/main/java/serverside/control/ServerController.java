@@ -41,7 +41,7 @@ public class ServerController {
      */
     public void startProgram() {
         System.out.println("Starting program (Server)");
-        server = new GameServer(Config.serverPort);
+        server = new GameServer(Config.SERVER_PORT);
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         //viewController.draw();
     }

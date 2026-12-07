@@ -45,7 +45,7 @@ public class ConnectionWindow {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Config.SERVER_IP = serverIpDisplay.getText();
-                Config.serverPort = Integer.parseInt(serverPortSelection.getText());
+                Config.SERVER_PORT = Integer.parseInt(serverPortSelection.getText());
                 Config.IS_SERVER = true;
                 MainController.startFramework();
 
@@ -57,7 +57,7 @@ public class ConnectionWindow {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Config.SERVER_IP = clientIpInputField.getText();
-                Config.serverPort = Integer.parseInt(clientPortField.getText());
+                Config.SERVER_PORT = Integer.parseInt(clientPortField.getText());
                 MainController.startFramework();
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }

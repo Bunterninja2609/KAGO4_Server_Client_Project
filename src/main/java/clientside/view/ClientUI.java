@@ -15,6 +15,21 @@ public class ClientUI extends GraphicalObject {
     @Override
     public void draw(DrawTool drawTool) {
         drawTool.setCurrentColor(new Color(76, 147, 161));
-        drawTool.drawRectangle(0, 0, getWidth(), getHeight());
+        drawTool.drawFilledRectangle(0, 0, getWidth(), getHeight());
+        debugDraw(drawTool, 10, 10);
+    }
+    private void debugDraw(DrawTool drawTool, double x, double y) {
+        double margin = 10;
+        double lineHeight = 12;
+        drawTool.setCurrentColor(new Color(44, 83, 122));
+        drawTool.drawRectangle(x, y, 200, margin * 2 + lineHeight * 3);
+        if(Config.IS_SERVER){
+            drawTool.drawText(x + margin, y + lineHeight + margin, "Client + Server");
+        }else{
+            drawTool.drawText(x + margin, y + lineHeight + margin, "Client");
+        }
+        drawTool.drawText(x + margin, y + 2*lineHeight + margin, Config.SERVER_IP);
+        drawTool.drawText(x + margin, y + 3*lineHeight + margin, "" + Config.SERVER_PORT);
+
     }
 }
