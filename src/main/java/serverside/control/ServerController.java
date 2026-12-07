@@ -22,7 +22,7 @@ public class ServerController {
 
     private GameManager gameManager;
     private PreGameManager preGameManager;
-
+    public static ServerController Instance;
 
     /**
      * Konstruktor
@@ -33,6 +33,7 @@ public class ServerController {
      */
     public ServerController(ViewController viewController){
         this.viewController = viewController;
+        Instance = this;
     }
 
     /**
@@ -52,5 +53,9 @@ public class ServerController {
      */
     public void updateProgram(double dt){
 
+    }
+
+    public GameServer getServer() {
+        return server;
     }
 }

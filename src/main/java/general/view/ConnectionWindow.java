@@ -1,7 +1,9 @@
 package general.view;
 
 import KAGO_framework.control.MainController;
+import clientside.control.ProgramController;
 import general.Config;
+import serverside.control.ServerController;
 
 
 import javax.swing.*;
@@ -60,6 +62,12 @@ public class ConnectionWindow {
                 Config.SERVER_PORT = Integer.parseInt(clientPortField.getText());
                 MainController.startFramework();
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
+            }
+        });
+        sendButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProgramController.Instance.getClient().send(sendMessage.getText().trim());
             }
         });
     }
