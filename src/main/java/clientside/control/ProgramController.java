@@ -75,6 +75,10 @@ public class ProgramController {
     public void updateProgram(double dt){
 
     }
+
+    public GameClient getClient() {
+        return client;
+    }
     public Player getPlayer(){
         return player;
     }
