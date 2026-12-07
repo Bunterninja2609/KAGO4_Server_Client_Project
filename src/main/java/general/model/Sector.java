@@ -62,7 +62,7 @@ public class Sector {
         isShip = ship;
     }
 
-    public boolean isCanLaunchPlanes() {
+    public boolean canLaunchPlanes() {
         return canLaunchPlanes;
     }
 
@@ -70,7 +70,7 @@ public class Sector {
         this.canLaunchPlanes = canLaunchPlanes;
     }
 
-    public boolean isCanLaunchMissiles() {
+    public boolean canLaunchMissiles() {
         return canLaunchMissiles;
     }
 
@@ -78,7 +78,7 @@ public class Sector {
         this.canLaunchMissiles = canLaunchMissiles;
     }
 
-    public boolean isCanLaunchHelicopter() {
+    public boolean canLaunchHelicopter() {
         return canLaunchHelicopter;
     }
 
