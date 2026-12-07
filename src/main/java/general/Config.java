@@ -19,6 +19,7 @@ public class Config {
     public static boolean IS_SERVER = false;
     public static String SERVER_IP = "localhost";
     public static int SERVER_PORT = 0000;
+    public static String USERNAME = "";
 
 
 }

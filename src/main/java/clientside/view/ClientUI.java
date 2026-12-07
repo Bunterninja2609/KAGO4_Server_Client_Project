@@ -24,7 +24,7 @@ public class ClientUI extends GraphicalObject {
         double margin = 10;
         double lineHeight = 12;
         drawTool.setCurrentColor(new Color(44, 83, 122));
-        drawTool.drawRectangle(x, y, 200, margin * 2 + lineHeight * 3);
+        drawTool.drawRectangle(x, y, 200, margin * 2 + lineHeight * 4);
         if(Config.IS_SERVER){
             drawTool.drawText(x + margin, y + lineHeight + margin, "Client + Server");
         }else{
@@ -32,6 +32,7 @@ public class ClientUI extends GraphicalObject {
         }
         drawTool.drawText(x + margin, y + 2*lineHeight + margin, Config.SERVER_IP);
         drawTool.drawText(x + margin, y + 3*lineHeight + margin, "" + Config.SERVER_PORT);
+        drawTool.drawText(x + margin, y + 4*lineHeight + margin, Config.USERNAME);
 
     }
     private void drawPlayers(DrawTool drawTool, double x, double y) {

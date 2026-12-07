@@ -3,7 +3,6 @@ package general.view;
 import KAGO_framework.control.MainController;
 import clientside.control.ProgramController;
 import general.Config;
-import serverside.control.ServerController;
 
 
 import javax.swing.*;
@@ -32,9 +31,10 @@ public class ConnectionWindow {
     private JSpinner spinner6;
     private JSpinner spinner7;
 
-    private JTextField PlayerNameTextField;
+    private JTextField playerNameInput;
     private JTextField sendMessage;
     private JButton sendButton;
+    private JTextField hostNameInput;
 
     public ConnectionWindow(){
 
@@ -43,23 +43,27 @@ public class ConnectionWindow {
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);
         }
+        //Joining as Server
         startButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Config.SERVER_IP = serverIpDisplay.getText();
                 Config.SERVER_PORT = Integer.parseInt(serverPortSelection.getText());
                 Config.IS_SERVER = true;
+                Config.USERNAME = hostNameInput.getText();
                 MainController.startFramework();
 
                 //server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
                 //client = new GameClient(serverIpDisplay.getText(), Integer.parseInt(serverPortSelection.getText().trim()));
             }
         });
+        //Joining as Client
         joinButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Config.SERVER_IP = clientIpInputField.getText();
                 Config.SERVER_PORT = Integer.parseInt(clientPortField.getText());
+                Config.USERNAME = playerNameInput.getText();
                 MainController.startFramework();
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }
