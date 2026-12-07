@@ -4,6 +4,7 @@ import java.awt.image.BufferedImage;
 
 public class Sector {
     private Player player;
+    private boolean hit;
     private boolean destroyed;
     private boolean visible; // nicht für Server benötigt
 
@@ -20,6 +21,13 @@ public class Sector {
 
     public void setPlayer(Player player) {
         this.player = player;
+    }
+
+    public boolean isHit() {
+        return hit;
+    }
+    public void setHit(boolean hit) {
+        this.hit = hit;
     }
 
     public boolean isDestroyed() {

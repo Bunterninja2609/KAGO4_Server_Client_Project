@@ -1,7 +1,7 @@
 package serverside.control;
 
 import KAGO_framework.control.ViewController;
-import clientside.Config;
+import general.Config;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.

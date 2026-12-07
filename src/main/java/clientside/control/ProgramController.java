@@ -1,7 +1,7 @@
 package clientside.control;
 
 import KAGO_framework.control.ViewController;
-import clientside.Config;
+import general.Config;
 import general.view.ConnectionWindow;
 
 /**
