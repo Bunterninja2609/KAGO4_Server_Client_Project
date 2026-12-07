@@ -1,7 +1,7 @@
 package general.view;
 
 import KAGO_framework.control.MainController;
-import clientside.Config;
+import general.Config;
 
 
 import javax.swing.*;

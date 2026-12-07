@@ -73,13 +73,13 @@ public class ViewController implements ActionListener, KeyListener, MouseListene
         if ( Config.INFO_MESSAGES) System.out.println("     > Es wird wiederholend die Methode updateProgram von dem ProgramController-Objekt aufgerufen.");
         if ( Config.INFO_MESSAGES) System.out.println("-------------------------------------------------------------------------------------------------\n");
         if ( Config.INFO_MESSAGES) System.out.println("** Ab hier folgt das Log zum laufenden Programm: **");
-        if(clientside.Config.useSound){
+        if(general.Config.useSound){
             soundController = new SoundController();
         } else {
             if ( Config.INFO_MESSAGES) System.out.println("** Achtung! Sound deaktiviert => soundController ist NULL (kann in Config geändert werden). **");
         }
 
-        if (!clientside.Config.SHOW_DEFAULT_WINDOW){
+        if (!general.Config.SHOW_DEFAULT_WINDOW){
             setDrawFrameVisible(false);
             if(Config.INFO_MESSAGES) System.out.println("** Achtung! Standardfenster deaktiviert => wird nicht angezeigt.). **");
         }
@@ -90,7 +90,7 @@ public class ViewController implements ActionListener, KeyListener, MouseListene
      * Startet das Programm, nachdem Vorarbeiten abgeschlossen sind.
      */
     private void startProgram(){
-        if(clientside.Config.IS_SERVER){
+        if(general.Config.IS_SERVER){
             serverController = new ServerController(this);
             serverController.startProgram();
         }
@@ -122,12 +122,12 @@ public class ViewController implements ActionListener, KeyListener, MouseListene
         int x = width / 2;
         int y = height / 2;
         // Berechne die beste obere linke Ecke für das Fenster so, dass es genau mittig erscheint
-        x = x - clientside.Config.WINDOW_WIDTH / 2;
-        y = y - clientside.Config.WINDOW_HEIGHT / 2;
+        x = x - general.Config.WINDOW_WIDTH / 2;
+        y = y - general.Config.WINDOW_HEIGHT / 2;
         // Erzeuge die erste Szene
         createScene();
         // Erzeuge ein neues Fenster zum Zeichnen
-        drawFrame = new DrawFrame(clientside.Config.WINDOW_TITLE, x, y, clientside.Config.WINDOW_WIDTH, clientside.Config.WINDOW_HEIGHT, scenes.get(0).drawingPanel);
+        drawFrame = new DrawFrame(general.Config.WINDOW_TITLE, x, y, general.Config.WINDOW_WIDTH, general.Config.WINDOW_HEIGHT, scenes.get(0).drawingPanel);
         drawFrame.setResizable(false);
         showScene(0);
         // Übergibt den weiteren Programmfluss an das neue Objekt der Klasse ViewController
@@ -275,7 +275,7 @@ public class ViewController implements ActionListener, KeyListener, MouseListene
         if ( dtSeconds == 0 ) dtSeconds = 0.01;
         // Führe Berechnungen und Aktualisierungen im Hauptobjekt aus
         programController.updateProgram(dtSeconds);
-        if(clientside.Config.IS_SERVER){serverController.updateProgram(dtSeconds);}
+        if(general.Config.IS_SERVER){serverController.updateProgram(dtSeconds);}
         // Zeichne alle Objekte der aktuellen Szene
         scenes.get(currentScene).drawingPanel.repaint();
         // Aktualisiere SoundController, wenn vorhanden
@@ -298,7 +298,7 @@ public class ViewController implements ActionListener, KeyListener, MouseListene
             Drawable currentObject = drawIterator.next();
             currentObject.draw(drawTool);
             currentObject.update(dtSeconds);
-            if (clientside.Config.useSound && soundController != null) soundController.update(dtSeconds);
+            if (general.Config.useSound && soundController != null) soundController.update(dtSeconds);
         }
     }
 

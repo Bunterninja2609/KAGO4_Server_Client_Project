@@ -1,4 +1,4 @@
-package clientside;
+package general;
 
 /**
  * In dieser Klasse werden globale, statische Einstellungen verwaltet.
