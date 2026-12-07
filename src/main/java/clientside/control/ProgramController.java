@@ -1,6 +1,7 @@
 package clientside.control;
 
 import KAGO_framework.control.ViewController;
+import clientside.view.ClientUI;
 import general.Config;
 import general.view.ConnectionWindow;
 
@@ -24,6 +25,11 @@ public class ProgramController {
     private PreGameManager preGameManager;
     private GameManager gameManager;
 
+    public static  ProgramController Instance;
+
+    private ClientUI clientUI;
+
+
     /**
      * Konstruktor
      * Dieser legt das Objekt der Klasse ProgramController an, das den Programmfluss steuert.
@@ -34,7 +40,8 @@ public class ProgramController {
     public ProgramController(ViewController viewController){
         this.viewController = viewController;
         preGameManager = new PreGameManager(this);
-
+        clientUI = new ClientUI();
+        Instance = this;
     }
 
     /**
@@ -46,7 +53,7 @@ public class ProgramController {
         client = new GameClient(Config.SERVER_IP, Config.serverPort);
 
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
-        //viewController.draw();
+        viewController.draw(clientUI);
     }
 
     /***
