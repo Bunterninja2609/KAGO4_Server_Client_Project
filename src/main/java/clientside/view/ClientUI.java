@@ -3,7 +3,9 @@ package clientside.view;
 
 import KAGO_framework.model.GraphicalObject;
 import KAGO_framework.view.DrawTool;
+import clientside.control.ProgramController;
 import general.Config;
+import general.model.Player;
 
 import java.awt.*;
 
@@ -31,5 +33,18 @@ public class ClientUI extends GraphicalObject {
         drawTool.drawText(x + margin, y + 2*lineHeight + margin, Config.SERVER_IP);
         drawTool.drawText(x + margin, y + 3*lineHeight + margin, "" + Config.SERVER_PORT);
 
+    }
+    private void drawPlayers(DrawTool drawTool, double x, double y) {
+        double margin = 10;
+        double lineHeight = 12;
+
+        for(int pIndex = 0; pIndex < 10; pIndex++){
+            Player p = new Player();//TODO: Player should be chosen from list of connected Players
+            drawTool.setCurrentColor(new Color(255, 0, 0));
+            if (p == ProgramController.Instance.getPlayer()){
+                drawTool.setCurrentColor(new Color(255, 179, 0));
+                drawTool.drawText(x + margin, y + (pIndex+1)*lineHeight + margin, p.getName());
+            }
+        }
     }
 }

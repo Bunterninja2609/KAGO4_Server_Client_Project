@@ -3,6 +3,8 @@ package clientside.control;
 import KAGO_framework.control.ViewController;
 import clientside.view.ClientUI;
 import general.Config;
+
+import general.model.Player;
 import general.view.ConnectionWindow;
 
 /**
@@ -24,6 +26,7 @@ public class ProgramController {
     private ConnectionWindow connectionWindow;
     private PreGameManager preGameManager;
     private GameManager gameManager;
+    private Player player;
 
     public static  ProgramController Instance;
 
@@ -71,5 +74,8 @@ public class ProgramController {
      */
     public void updateProgram(double dt){
 
+    }
+    public Player getPlayer(){
+        return player;
     }
 }
