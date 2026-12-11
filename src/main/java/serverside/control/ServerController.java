@@ -1,7 +1,9 @@
 package serverside.control;
 
 import KAGO_framework.control.ViewController;
+import KAGO_framework.model.abitur.datenstrukturen.List;
 import general.Config;
+import general.model.Player;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -23,6 +25,7 @@ public class ServerController {
     private GameManager gameManager;
     private PreGameManager preGameManager;
     public static ServerController Instance;
+    private List<Player> players;
 
     /**
      * Konstruktor
@@ -57,5 +60,11 @@ public class ServerController {
 
     public GameServer getServer() {
         return server;
+    }
+    public void addPlayer(Player p) {
+        players.append(p);
+    }
+    public List<Player> getPlayers(){
+        return players;
     }
 }

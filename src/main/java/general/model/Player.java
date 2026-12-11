@@ -7,8 +7,11 @@ public class Player {
     private String IP;
     private int port;
 
-    public Player(){
-
+    public Player(int iD, String name, String IP, int port) {
+        this.iD = iD;
+        this.name = name;
+        this.IP = IP;
+        this.port = port;
     }
     public String getName() {
         return name;

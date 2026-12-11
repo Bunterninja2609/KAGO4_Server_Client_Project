@@ -1,5 +1,8 @@
 package general.model;
 
+import KAGO_framework.view.DrawTool;
+
+import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class Sector {
@@ -8,12 +11,24 @@ public class Sector {
     private boolean destroyed;
     private boolean visible; // nicht für Server benötigt
 
-    private BufferedImage texture;
+    private BufferedImage texture; //TODO implement as Bytes
     private boolean isShip;
 
     private boolean canLaunchPlanes;
     private boolean canLaunchMissiles;
     private boolean canLaunchHelicopter;
+
+    public Sector(Player player, boolean isShip, boolean canLaunchPlanes, boolean canLaunchMissiles, boolean canLaunchHelicopter) {
+        this.player = player;
+        this.hit = false;
+        this.destroyed = false;
+        this.visible = false;
+        this.isShip = isShip;
+        this.canLaunchPlanes = canLaunchPlanes;
+        this.canLaunchMissiles = canLaunchMissiles;
+        this.canLaunchHelicopter = canLaunchHelicopter;
+
+    }
 
     public Player getPlayer() {
         return player;
@@ -84,5 +99,14 @@ public class Sector {
 
     public void setCanLaunchHelicopter(boolean canLaunchHelicopter) {
         this.canLaunchHelicopter = canLaunchHelicopter;
+    }
+
+    public void draw(DrawTool dt, double x, double y, double tileSize) {
+        if(isShip){
+            dt.setCurrentColor(new Color(185, 220, 234));
+        } else {
+            dt.setCurrentColor(new Color(31, 122, 255));
+        }
+        dt.drawRectangle(x, y, tileSize);
     }
 }

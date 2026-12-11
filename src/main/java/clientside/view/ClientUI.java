@@ -16,9 +16,10 @@ public class ClientUI extends GraphicalObject {
     }
     @Override
     public void draw(DrawTool drawTool) {
-        drawTool.setCurrentColor(new Color(76, 147, 161));
-        drawTool.drawFilledRectangle(0, 0, getWidth(), getHeight());
+
+
         debugDraw(drawTool, 10, 10);
+        drawPlayers(drawTool, 210, 10);
     }
     private void debugDraw(DrawTool drawTool, double x, double y) {
         double margin = 10;
@@ -38,14 +39,19 @@ public class ClientUI extends GraphicalObject {
     private void drawPlayers(DrawTool drawTool, double x, double y) {
         double margin = 10;
         double lineHeight = 12;
-
-        for(int pIndex = 0; pIndex < 10; pIndex++){
-            Player p = new Player();//TODO: Player should be chosen from list of connected Players
+        ProgramController.Instance.getPlayers().toFirst();
+        int pIndex = 0;
+        while(ProgramController.Instance.getPlayers().hasAccess()){
+            Player p = ProgramController.Instance.getPlayers().getContent();
             drawTool.setCurrentColor(new Color(255, 0, 0));
             if (p == ProgramController.Instance.getPlayer()){
                 drawTool.setCurrentColor(new Color(255, 179, 0));
-                drawTool.drawText(x + margin, y + (pIndex+1)*lineHeight + margin, p.getName());
             }
+            drawTool.drawText(x + margin, y + (pIndex+1)*lineHeight + margin, "" + p.getName());
+
+            ProgramController.Instance.getPlayers().next();
+            pIndex++;
         }
     }
+
 }

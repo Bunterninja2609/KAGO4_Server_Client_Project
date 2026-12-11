@@ -8,8 +8,8 @@ public class GameManager {
     private Player playerAtTurn;
     private Sector[][] battleGrid;
 
-    public GameManager(ProgramController programController, int[] gridSize) {
+    public GameManager(ProgramController programController, Sector[][] grid) {
         this.programController = programController;
-        battleGrid = new Sector[gridSize[0]][gridSize[1]];
+        battleGrid = grid;
     }
 }

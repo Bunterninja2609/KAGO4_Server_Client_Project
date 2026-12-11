@@ -1,11 +1,16 @@
 package clientside.control;
 
 import KAGO_framework.control.ViewController;
+import KAGO_framework.model.abitur.datenstrukturen.List;
+import clientside.view.BattleGridRepresentation;
 import clientside.view.ClientUI;
 import general.Config;
 
 import general.model.Player;
+import general.model.Sector;
 import general.view.ConnectionWindow;
+
+import java.awt.image.BufferedImage;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -31,6 +36,8 @@ public class ProgramController {
     public static  ProgramController Instance;
 
     private ClientUI clientUI;
+    private List<Player> players;
+    private BattleGridRepresentation battleGridRepresentation;
 
 
     /**
@@ -45,6 +52,17 @@ public class ProgramController {
         preGameManager = new PreGameManager(this);
         clientUI = new ClientUI();
         Instance = this;
+        players = new List<>();
+        for (int i = 0; i < 20; i++) {
+            players.append(new Player(i, "player" + i, "128.23.74."+(i*i+3*i+2), (int)(i*16-2+Math.sin(i)*i)));
+        }
+        players.toFirst();
+        for (int i = 0; i < 20; i++) {
+            if(Math.random()<0.2){
+                player = players.getContent();
+            }
+            players.next();
+        }
     }
 
     /**
@@ -57,15 +75,33 @@ public class ProgramController {
 
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         viewController.draw(clientUI);
+        Sector[][] s = new Sector[200][200];
+        for (int i = 0; i < s.length; i++) {
+            for (int j = 0; j < s[0].length; j++) {
+                while (Math.random()<0.8){
+                    players.next();
+                }
+                if (Math.random()<0.2){
+                    s[i][j] = new Sector(players.getContent(), true, false, false, false);
+                }
+                s[i][j] = new Sector(players.getContent(), false, false, false, false);
+            }
+        }
+        startGame(s);
     }
 
     /***
      * Gets called by the PreGameManger after processing the pre game data and the clients
-     * @param gridSize int[2] with the width and height of the game grid
+     * @param grid int[2] with the width and height of the game grid
      */
-    public void startGame(int[] gridSize){
-        gameManager = new GameManager(this, gridSize);
+    public void startGame(Sector[][] grid){
+        gameManager = new GameManager(this, grid);
         preGameManager = null;
+        battleGridRepresentation = new BattleGridRepresentation(grid, 10, 0,0);
+        viewController.draw(battleGridRepresentation);
+        viewController.register(battleGridRepresentation);
+        viewController.removeDrawable(clientUI);
+        viewController.draw(clientUI);
     }
 
     /**
@@ -81,5 +117,8 @@ public class ProgramController {
     }
     public Player getPlayer(){
         return player;
+    }
+    public List<Player> getPlayers(){
+        return players;
     }
 }
