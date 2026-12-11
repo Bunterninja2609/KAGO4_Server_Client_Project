@@ -1,16 +1,21 @@
 package clientside.control;
 
-import KAGO_framework.model.abitur.netz.Client;
-import general.Config;
+import clientside.network.ClientNetworkHandler;
+import general.network.NetworkResponse;
 
-public class GameClient extends Client {
+public class GameClient extends ClientNetworkHandler {
     public GameClient(String pServerIP, int pServerPort) {
         super(pServerIP, pServerPort);
         System.out.println("Connecting to " + pServerIP + ":" + pServerPort);
     }
 
     @Override
-    public void processMessage(String pMessage) {
-        System.out.println("Client received: " + pMessage);
+    public <T> void process(NetworkResponse<T> response) {
+        switch (response.code()) {
+            case CLIENT_CONNECT -> {
+
+                break;
+            }
+        }
     }
 }
