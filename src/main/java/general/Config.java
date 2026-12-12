@@ -21,5 +21,10 @@ public class Config {
     public static int SERVER_PORT = 0000;
     public static String USERNAME = "";
 
+    // max anzahl subgrids
+    public static int PLACEABLE_SHIPS = 5;
+    // wenn width oder height 1 ist, muss die andere seite mindestens so lang sein
+    public static int MIN_SUBGRID_LENGTH_IF_ONE_WIDE = 5;
+
 
 }
