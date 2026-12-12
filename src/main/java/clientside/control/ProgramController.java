@@ -79,6 +79,11 @@ public class ProgramController {
     public GameClient getClient() {
         return client;
     }
+
+    public PreGameManager getPreGameManager() {
+        return preGameManager;
+    }
+
     public Player getPlayer(){
         return player;
     }

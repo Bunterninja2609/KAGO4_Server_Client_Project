@@ -55,6 +55,10 @@ public class ServerController {
 
     }
 
+    public void startGame(int subgridCount, int subgridWidth, int subgridHeight) {
+        server.startGame(subgridCount, subgridWidth, subgridHeight);
+    }
+
     public GameServer getServer() {
         return server;
     }
