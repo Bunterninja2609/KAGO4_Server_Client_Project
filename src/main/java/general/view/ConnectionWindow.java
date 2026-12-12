@@ -23,10 +23,10 @@ public class ConnectionWindow {
     private JTextField clientPortField;
     private JTextField clientIpInputField;
 
-    private JSpinner spinner1;
-    private JSpinner spinner2;
-    private JSpinner spinner3;
-    private JSpinner spinner4;
+    private JSpinner AircraftCarrierInput;
+    private JSpinner DestroyerInput;
+    private JSpinner HelipadInput;
+    private JSpinner GunboatInput;
     private JSpinner spinner5;
     private JSpinner spinner6;
     private JSpinner spinner7;
@@ -35,6 +35,8 @@ public class ConnectionWindow {
     private JTextField sendMessage;
     private JButton sendButton;
     private JTextField hostNameInput;
+    private JSpinner startingBudget;
+    private JSpinner budgetPerRoundInput;
 
     public ConnectionWindow(){
 
@@ -51,6 +53,11 @@ public class ConnectionWindow {
                 Config.SERVER_PORT = Integer.parseInt(serverPortSelection.getText());
                 Config.IS_SERVER = true;
                 Config.USERNAME = hostNameInput.getText();
+
+                Config.STARTING_BUDGET = (Integer) startingBudget.getValue();
+                Config.BUDGET_PER_ROUND = Math.max((Integer) budgetPerRoundInput.getValue(), 1);
+
+
                 MainController.startFramework();
 
                 //server = new GameServer(Integer.parseInt(serverPortSelection.getText().trim()));
@@ -64,6 +71,8 @@ public class ConnectionWindow {
                 Config.SERVER_IP = clientIpInputField.getText();
                 Config.SERVER_PORT = Integer.parseInt(clientPortField.getText());
                 Config.USERNAME = playerNameInput.getText();
+
+
                 MainController.startFramework();
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }

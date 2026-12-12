@@ -6,12 +6,14 @@ public class Player {
     private int iD;
     private String IP;
     private int port;
+    private int budget;
 
     public Player(int iD, String name, String IP, int port) {
         this.iD = iD;
         this.name = name;
         this.IP = IP;
         this.port = port;
+        budget = 0;
     }
     public String getName() {
         return name;
@@ -38,6 +40,9 @@ public class Player {
     }
     public void setPort(int port) {
         this.port = port;
+    }
+    public int getBudget() {
+        return budget;
     }
 
 

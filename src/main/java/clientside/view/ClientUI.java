@@ -5,6 +5,7 @@ import KAGO_framework.model.GraphicalObject;
 import KAGO_framework.view.DrawTool;
 import clientside.control.ProgramController;
 import general.Config;
+import general.model.Attack;
 import general.model.Player;
 
 import java.awt.*;
@@ -51,6 +52,16 @@ public class ClientUI extends GraphicalObject {
 
             ProgramController.Instance.getPlayers().next();
             pIndex++;
+        }
+    }
+    private void drawAttacks(DrawTool drawTool, double x, double y) {
+        double margin = 10;
+        double lineHeight = 12;
+        drawTool.setCurrentColor(new Color(44, 83, 122));
+        drawTool.drawRectangle(x, y, 200, margin * 2 + lineHeight * 4);
+        int i = 0;
+        for(Attack a : Attack.values()){
+
         }
     }
 

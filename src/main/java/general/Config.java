@@ -21,5 +21,8 @@ public class Config {
     public static int SERVER_PORT = 0000;
     public static String USERNAME = "";
 
+    public static int STARTING_BUDGET = 0;
+    public static int BUDGET_PER_ROUND = 0;
+
 
 }
