@@ -24,5 +24,10 @@ public class Config {
     public static int STARTING_BUDGET = 0;
     public static int BUDGET_PER_ROUND = 0;
 
+    // max anzahl subgrids
+    public static int PLACEABLE_SHIPS = 5;
+    // wenn width oder height 1 ist, muss die andere seite mindestens so lang sein
+    public static int MIN_SUBGRID_LENGTH_IF_ONE_WIDE = 5;
+
 
 }

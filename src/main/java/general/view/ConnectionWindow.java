@@ -77,12 +77,6 @@ public class ConnectionWindow {
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }
         });
-        sendButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                ProgramController.Instance.getClient().send(sendMessage.getText().trim());
-            }
-        });
     }
     private void displayServerIP() throws UnknownHostException {
         serverIpDisplay.setText(InetAddress.getLocalHost().getHostAddress());
