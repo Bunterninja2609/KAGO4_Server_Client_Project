@@ -383,5 +383,20 @@ public class DrawTool {
         }
         return image;
     }
+    public void drawImageToSize(BufferedImage bI, double x, double y, double width, double height){
+        drawTransformedImage(bI, x, y,0, width/bI.getWidth(), height/bI.getHeight());
+    }
+    public void drawTransformedImage(BufferedImage bI, double x, double y, double degrees, double scalex, double scaley){
+        if (graphics2D!= null){
+            AffineTransform transform = new AffineTransform();
+
+            transform.translate(x,y);
+            if(scalex > 0 && scaley > 0) {
+                transform.scale(scalex, scaley);
+            }
+            transform.rotate( Math.toRadians(degrees), bI.getWidth()/ (double) 2, bI.getHeight()/ (double) 2 );
+            graphics2D.drawImage(bI, transform, null);
+        }
+    }
 
 }

@@ -99,7 +99,7 @@ public class ProgramController {
     public void startGame(Sector[][] grid){
         gameManager = new GameManager(this, grid);
         preGameManager = null;
-        battleGridRepresentation = new BattleGridRepresentation(grid, 10, 0,0);
+        battleGridRepresentation = new BattleGridRepresentation(grid, 32, 0,0);
         viewController.draw(battleGridRepresentation);
         viewController.register(battleGridRepresentation);
         viewController.removeDrawable(clientUI);

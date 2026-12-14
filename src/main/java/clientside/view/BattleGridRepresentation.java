@@ -15,6 +15,12 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
     private double offsetY;
     private double movementX;
     private double movementY;
+    private boolean movingRight;
+    private boolean movingLeft;
+    private boolean movingUp;
+    private boolean movingDown;
+    private boolean zoomingIn;
+    private boolean zoomingOut;
     public BattleGridRepresentation(Sector[][] grid, double tileSize, double offsetX, double offsetY) {
         this.grid = grid;
         this.tileSize = tileSize;
@@ -23,17 +29,40 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
     }
     @Override
     public void update(double dt) {
+        if(movingRight) {
+            movementX += 1;
+        }
+        if(movingLeft) {
+            movementX -= 1;
+        }
+        if(movingUp) {
+            movementY -= 1;
+        }
+        if(movingDown) {
+            movementY += 1;
+        }
+        if(zoomingIn) {
+            tileSize += 1*dt;
+        }
+        if(zoomingOut) {
+            tileSize -= 1*dt;
+        }
+        tileSize = Math.max(tileSize, 4);
+
+
         offsetX += movementX*dt;
         offsetY += movementY*dt;
+        movementX = 0;
+        movementY = 0;
     }
     @Override
     public void draw(DrawTool drawTool) {
-        drawTool.setCurrentColor(new Color(76, 147, 161));
+        drawTool.setCurrentColor(new Color(18, 78, 137));
         drawTool.drawFilledRectangle(0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT);
         int leftMostIndex = (int)(0 + offsetX/tileSize);
         int topMostIndex = (int)(0 + offsetY/tileSize);
-        int rightMostIndex = (int)(Config.WINDOW_WIDTH/tileSize + offsetX/tileSize);
-        int bottomMostIndex = (int)(Config.WINDOW_HEIGHT/tileSize + offsetY/tileSize);
+        int rightMostIndex = (int)(Config.WINDOW_WIDTH - offsetX/tileSize);
+        int bottomMostIndex = (int)(Config.WINDOW_HEIGHT - offsetY/tileSize);
         for (int i = leftMostIndex; i < Math.min(rightMostIndex, grid.length); i++) {
             for (int j = topMostIndex; j < Math.min(bottomMostIndex, grid[0].length); j++) {
                 double tx = (i - offsetX) * tileSize;
@@ -46,25 +75,33 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
     @Override
     public void keyPressed(int key){
         if (key == KeyEvent.VK_LEFT){
-            movementX -= 1;
+            movingLeft = true;
         }else if (key == KeyEvent.VK_RIGHT){
-            movementX += 1;
+            movingRight = true;
         }else if (key == KeyEvent.VK_UP){
-            movementY -= 1;
+            movingUp = true;
         }else if (key == KeyEvent.VK_DOWN){
-            movementY += 1;
+            movingDown = true;
+        }else if (key == KeyEvent.VK_SPACE){
+            zoomingIn = true;
+        } else if (key == KeyEvent.VK_SHIFT) {
+            zoomingOut = true;
         }
     }
     @Override
     public void keyReleased(int key){
         if (key == KeyEvent.VK_LEFT){
-            movementX += 1;
+            movingLeft = false;
         }else if (key == KeyEvent.VK_RIGHT){
-            movementX -= 1;
+            movingRight = false;
         }else if (key == KeyEvent.VK_UP){
-            movementY += 1;
+            movingUp = false;
         }else if (key == KeyEvent.VK_DOWN){
-            movementY -= 1;
+            movingDown = false;
+        }else if (key == KeyEvent.VK_SPACE){
+            zoomingIn = false;
+        } else if (key == KeyEvent.VK_SHIFT) {
+            zoomingOut = false;
         }
     }
 }
