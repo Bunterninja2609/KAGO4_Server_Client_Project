@@ -7,24 +7,25 @@ import java.awt.image.BufferedImage;
 
 public class Textures {
     public static Textures INSTANCE = new Textures();
-    private BufferedImage[] waterTexture;
+    private BufferedImage[] waterTextures;
     private BufferedImage[] fireTextures;
     private Textures() {
         INSTANCE = this;
-        fireTextures = new BufferedImage[]{
-                DrawTool.getNewImage("water1.png"),
-                DrawTool.getNewImage("water2.png"),
-                DrawTool.getNewImage("water3.png")
+        waterTextures = new BufferedImage[]{
+                DrawTool.getNewImage("Water 0.png"),
+                DrawTool.getNewImage("Water 1.png"),
+                DrawTool.getNewImage("Water 2.png"),
+                DrawTool.getNewImage("Water 3.png")
         };
         fireTextures = new BufferedImage[]{
-                DrawTool.getNewImage("fire1.png"),
-                DrawTool.getNewImage("fire2.png"),
+                DrawTool.getNewImage("Fire 1.png"),
+                DrawTool.getNewImage("Fire 2.png"),
         };
     }
     public BufferedImage getWaterTexture() {
-        return waterTexture[(int)(ProgramController.getWorldTimer()%3)];
+        return waterTextures[(int)((ProgramController.getWorldTimer()*10)%4)];
     }
     public BufferedImage getFireTexture() {
-        return fireTextures[(int)(ProgramController.getWorldTimer()%2)];
+        return fireTextures[(int)((ProgramController.getWorldTimer()*20)%2)];
     }
 }

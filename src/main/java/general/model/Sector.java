@@ -1,6 +1,7 @@
 package general.model;
 
 import KAGO_framework.view.DrawTool;
+import general.view.Textures;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -107,6 +108,10 @@ public class Sector {
         } else {
             dt.setCurrentColor(new Color(31, 122, 255));
         }
-        dt.drawRectangle(x, y, tileSize);
+        //dt.drawRectangle(x, y, tileSize);
+        dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize);
+        if(hit && !destroyed && isShip){
+            dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize);
+        }
     }
 }
