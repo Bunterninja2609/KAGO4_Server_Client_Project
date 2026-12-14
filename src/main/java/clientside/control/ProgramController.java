@@ -108,6 +108,7 @@ public class ProgramController {
         viewController.removeInteractable(clientPregameUI);
         viewController.removeDrawable(clientPregameUI);
         viewController.draw(clientUI);
+        viewController.register(clientUI);
     }
 
     /**
@@ -134,5 +135,9 @@ public class ProgramController {
     }
     public static double getWorldTimer(){
         return WORLD_TIMER;
+    }
+
+    public GameManager getGameManager() {
+        return gameManager;
     }
 }

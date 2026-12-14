@@ -7,6 +7,7 @@ import general.view.Textures;
 
 import javax.swing.*;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 
 public class ClientPregameUI extends InteractiveGraphicalObject {
     private int selectedShip = 0;
@@ -30,16 +31,16 @@ public class ClientPregameUI extends InteractiveGraphicalObject {
          */
         switch (selectedShip) {
             case 3:
-            drawTool.drawImageToSize(Textures.INSTANCE.getAircraftCarrierTexture(), dx, dy, 32*s, 128*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getAircraftCarrierTexture(), dx, dy, 32*s, 128*s);
             break;
             case 2:
-            drawTool.drawImageToSize(Textures.INSTANCE.getDestroyerTexture(), dx, dy, 32*s,96*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getDestroyerTexture(), dx, dy, 32*s,96*s);
             break;
             case 1:
-            drawTool.drawImageToSize(Textures.INSTANCE.getHelipadTexture(), dx, dy + 32*s, 32*s,64*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getHelipadTexture(), dx, dy + 32*s, 32*s,64*s);
             break;
             case 0:
-            drawTool.drawImageToSize(Textures.INSTANCE.getGunshipTexture(), dx, dy + 64*s, 32*s,32*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getGunshipTexture(), dx, dy + 64*s, 32*s,32*s);
             break;
         }
     }
@@ -47,12 +48,22 @@ public class ClientPregameUI extends InteractiveGraphicalObject {
     public void keyPressed(int keyCode) {
         if (keyCode == KeyEvent.VK_E) {
             selectedShip ++;
-        }
-        if (keyCode == KeyEvent.VK_Q) {
+        }else if (keyCode == KeyEvent.VK_Q) {
             selectedShip --;
             if (selectedShip < 0) {
                 selectedShip = 3;
             }
+        } else if (keyCode == KeyEvent.VK_ENTER) {
+            //TODO Player Ready
         }
+    }
+    @Override
+    public void mousePressed(MouseEvent e){
+        if (e.getButton() == MouseEvent.BUTTON1) {
+            //TODO place ship
+        } else if (e.getButton() == MouseEvent.BUTTON2) {
+            //TODO delete ship
+        }
+
     }
 }

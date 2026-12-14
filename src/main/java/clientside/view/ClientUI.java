@@ -2,6 +2,7 @@ package clientside.view;
 
 
 import KAGO_framework.model.GraphicalObject;
+import KAGO_framework.model.InteractiveGraphicalObject;
 import KAGO_framework.view.DrawTool;
 import clientside.control.ProgramController;
 import general.Config;
@@ -9,8 +10,9 @@ import general.model.Attack;
 import general.model.Player;
 
 import java.awt.*;
+import java.awt.event.KeyEvent;
 
-public class ClientUI extends GraphicalObject {
+public class ClientUI extends InteractiveGraphicalObject {
     public ClientUI() {
         width = Config.WINDOW_WIDTH;
         height = Config.WINDOW_HEIGHT;
@@ -62,6 +64,19 @@ public class ClientUI extends GraphicalObject {
         int i = 0;
         for(Attack a : Attack.values()){
 
+        }
+    }
+    @Override
+    public void keyPressed(int keyCode){
+        if(ProgramController.Instance.getGameManager().isAtTurn()){
+            if(keyCode == KeyEvent.VK_ESCAPE){
+                ProgramController.Instance.getGameManager().chooseLaunchSector(null);
+                ProgramController.Instance.getGameManager().chooseTargetSector(null);
+            }else if(keyCode == KeyEvent.VK_ENTER){
+                if(ProgramController.Instance.getGameManager().getLaunchSector() != null && ProgramController.Instance.getGameManager().getTargetSector() != null){
+                    ProgramController.Instance.getGameManager().takeTurn(Attack.QUICK_STRIKE);
+                }
+            }
         }
     }
 

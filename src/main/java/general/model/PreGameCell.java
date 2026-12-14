@@ -1,5 +1,9 @@
 package general.model;
 
+import KAGO_framework.view.DrawTool;
+
+import java.awt.*;
+
 public class PreGameCell {
     /*private int x;
     private int y;
@@ -17,5 +21,6 @@ public class PreGameCell {
     public int getY() {return y;}
     public ShipType getType() {return shipType;}
     public boolean isVertical() {return isVertical;}*/
+
 
 }
