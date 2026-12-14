@@ -88,12 +88,8 @@ public class GameServer extends ServerNetworkHandler {
                 } else if (isNameTaken(name)) {
                     error = NetworkCode.DENIED_USERNAME_TAKEN;
                 } else {
-                    player = new Player();
-                    player.setName(name);
-                    player.setiD(nextPlayerId);
+                    player = new Player(nextPlayerId, username, pClientIP, pClientPort);
                     nextPlayerId++;
-                    player.setIP(pClientIP);
-                    player.setPort(pClientPort);
                     players.append(player);
                     isNew = true;
                 }
