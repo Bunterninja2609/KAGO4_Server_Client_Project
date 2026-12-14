@@ -39,6 +39,8 @@ public class ProgramController {
     private List<Player> players;
     private BattleGridRepresentation battleGridRepresentation;
 
+    private static double WORLD_TIMER = 0;
+
 
     /**
      * Konstruktor
@@ -109,7 +111,7 @@ public class ProgramController {
      * @param dt Zeit seit letztem Frame in Sekunden
      */
     public void updateProgram(double dt){
-
+        WORLD_TIMER += dt;
     }
 
     public GameClient getClient() {
@@ -125,5 +127,8 @@ public class ProgramController {
     }
     public List<Player> getPlayers(){
         return players;
+    }
+    public static double getWorldTimer(){
+        return WORLD_TIMER;
     }
 }

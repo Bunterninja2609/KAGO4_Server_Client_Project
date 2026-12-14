@@ -1,9 +1,14 @@
 package KAGO_framework.view;
 
+import KAGO_framework.Config;
+
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 /**
  * Diese Klasse dient als vereinfachte Schnittstelle zum Zeichnen. Es handelt sich um eine BlackBox fuer die
@@ -365,6 +370,18 @@ public class DrawTool {
 
     public JComponent getParent(){
         return parent;
+    }
+
+
+    public static BufferedImage getNewImage(String path) {
+        BufferedImage image;
+        try {
+            image = ImageIO.read(new File("src/main/resources/graphic/"+path));
+        } catch (IOException e) {
+            if (Config.INFO_MESSAGES) System.out.println("Laden eines Bildes fehlgeschlagen: " + path);
+            return null;
+        }
+        return image;
     }
 
 }
