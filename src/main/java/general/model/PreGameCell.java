@@ -1,7 +1,7 @@
 package general.model;
 
 public class PreGameCell {
-    private int x;
+    /*private int x;
     private int y;
     private ShipType shipType;
     private boolean isVertical;
@@ -16,6 +16,6 @@ public class PreGameCell {
     public int getX() {return x;}
     public int getY() {return y;}
     public ShipType getType() {return shipType;}
-    public boolean isVertical() {return isVertical;}
+    public boolean isVertical() {return isVertical;}*/
 
 }
