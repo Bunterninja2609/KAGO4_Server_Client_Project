@@ -118,3 +118,13 @@ fabric.properties
 #MacOS Exclusive
 .DS_Store
 .idea/misc.xml
+.gradle/8.10/checksums/md5-checksums.bin
+*.lock
+*.bin
+*.properties
+*.lock
+*.properties
+*.probe
+*.properties
+gradlew
+gradlew.bat
