@@ -3,6 +3,7 @@ package clientside.control;
 import KAGO_framework.control.ViewController;
 import KAGO_framework.model.abitur.datenstrukturen.List;
 import clientside.view.BattleGridRepresentation;
+import clientside.view.ClientPregameUI;
 import clientside.view.ClientUI;
 import general.Config;
 
@@ -36,6 +37,7 @@ public class ProgramController {
     public static  ProgramController Instance;
 
     private ClientUI clientUI;
+    private ClientPregameUI clientPregameUI;
     private List<Player> players;
     private BattleGridRepresentation battleGridRepresentation;
 
@@ -52,6 +54,7 @@ public class ProgramController {
     public ProgramController(ViewController viewController){
         this.viewController = viewController;
         preGameManager = new PreGameManager(this);
+        clientPregameUI = new ClientPregameUI();
         clientUI = new ClientUI();
         Instance = this;
         players = new List<>();
@@ -75,8 +78,8 @@ public class ProgramController {
         System.out.println("Starting program (Client)");
         client = new GameClient(Config.SERVER_IP, Config.SERVER_PORT);
 
-        // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
-        viewController.draw(clientUI);
+        viewController.draw(clientPregameUI);
+        viewController.register(clientPregameUI);
         Sector[][] s = new Sector[200][200];
         for (int i = 0; i < s.length; i++) {
             for (int j = 0; j < s[0].length; j++) {
@@ -89,7 +92,7 @@ public class ProgramController {
                 s[i][j] = new Sector(players.getContent(), false, false, false, false);
             }
         }
-        startGame(s);
+        //startGame(s);
     }
 
     /***
@@ -102,7 +105,8 @@ public class ProgramController {
         battleGridRepresentation = new BattleGridRepresentation(grid, 32, 0,0);
         viewController.draw(battleGridRepresentation);
         viewController.register(battleGridRepresentation);
-        viewController.removeDrawable(clientUI);
+        viewController.removeInteractable(clientPregameUI);
+        viewController.removeDrawable(clientPregameUI);
         viewController.draw(clientUI);
     }
 
