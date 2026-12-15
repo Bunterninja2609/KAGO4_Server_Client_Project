@@ -5,7 +5,6 @@ import KAGO_framework.view.DrawTool;
 import general.Config;
 import general.view.Textures;
 
-import javax.swing.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
@@ -22,12 +21,7 @@ public class ClientPregameUI extends InteractiveGraphicalObject {
     }
     public void drawShips(DrawTool drawTool,double dx, double dy){
         double s = 3;
-        /*
-        drawTool.drawImageToSize(Textures.INSTANCE.getAircraftCarrierTexture(), dx, dy, 32*s, 128*s);
-        drawTool.drawImageToSize(Textures.INSTANCE.getDestroyerTexture(), dx+32*s, dy, 32*s,96*s);
-        drawTool.drawImageToSize(Textures.INSTANCE.getHelipadTexture(), dx+32*s, dy + 96*s, 32*s,64*s);
-        drawTool.drawImageToSize(Textures.INSTANCE.getGunshipTexture(), dx, dy + 128*s, 32*s,32*s);
-         */
+
         switch (selectedShip) {
             case 3:
                 drawTool.drawImageToSize(Textures.INSTANCE.getAircraftCarrierTexture(), dx, dy, 32*s, 128*s);

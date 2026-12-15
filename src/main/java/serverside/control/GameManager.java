@@ -1,16 +1,26 @@
 package serverside.control;
 
+import KAGO_framework.model.abitur.datenstrukturen.List;
 import general.model.Attack;
 import general.model.Player;
 import general.model.Sector;
 
 public class GameManager {
     private Sector[][] battleGrid;
+    private Player playerAtTurn;
+    private List<Player> players;
     public GameManager() {
-
+        players = ServerController.Instance.getPlayers();
+        players.toFirst();
+        startRound(players.getContent());
     }
     private void startRound(Player pPlayer) {
+        playerAtTurn = pPlayer;
         //TODO notify players whos on turn now
+        players.next();
+        if(!players.hasAccess()){
+            players.toFirst();
+        }
     }
     public void hit(int x, int y) {
         battleGrid[x][y].setHit(true);
@@ -37,7 +47,10 @@ public class GameManager {
             }
         }
     }
-    public void takeTurn(int fromX, int fromY, int toX, int toY, Attack attack) {
+
+
+
+    public void takeTurn(int fromX, int fromY, int toX, int toY, Attack attack, byte payloadType) {
         boolean launchSectorHasAbilities = (!attack.isUsesHelicopter() || battleGrid[fromX][fromY].canLaunchHelicopter() && !attack.isUsesPlane() || battleGrid[fromX][fromY].canLaunchPlanes());
         boolean launchSectorIsNotHit = !battleGrid[fromX][fromY].isHit();
         if(launchSectorHasAbilities && launchSectorIsNotHit) {
@@ -46,4 +59,5 @@ public class GameManager {
             //TODO Notify Player that turn is not valid
         }
     }
+
 }

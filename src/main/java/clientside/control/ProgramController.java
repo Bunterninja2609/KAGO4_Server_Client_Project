@@ -92,7 +92,7 @@ public class ProgramController {
                 s[i][j] = new Sector(players.getContent(), false, false, false, false);
             }
         }
-        //startGame(s);
+        startGame(s);
     }
 
     /***
@@ -100,7 +100,7 @@ public class ProgramController {
      * @param grid int[2] with the width and height of the game grid
      */
     public void startGame(Sector[][] grid){
-        gameManager = new GameManager(this, grid);
+        gameManager = new GameManager(grid);
         preGameManager = null;
         battleGridRepresentation = new BattleGridRepresentation(grid, 32, 0,0);
         viewController.draw(battleGridRepresentation);

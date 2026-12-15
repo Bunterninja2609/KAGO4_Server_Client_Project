@@ -25,7 +25,7 @@ public class ServerController {
     private GameManager gameManager;
     private PreGameManager preGameManager;
     public static ServerController Instance;
-    private List<Player> players;
+
 
     /**
      * Konstruktor
@@ -65,10 +65,8 @@ public class ServerController {
     public GameServer getServer() {
         return server;
     }
-    public void addPlayer(Player p) {
-        players.append(p);
-    }
+
     public List<Player> getPlayers(){
-        return players;
+        return server.getPlayers();
     }
 }

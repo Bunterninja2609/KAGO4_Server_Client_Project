@@ -5,7 +5,6 @@ import general.model.Player;
 import general.model.Sector;
 
 public class GameManager {
-    private ProgramController programController;
     private Player playerAtTurn;
 
     private Sector launchSector;
@@ -19,8 +18,8 @@ public class GameManager {
     private int bufferedAttackY;
     private Attack bufferedAttack;
 
-    public GameManager(ProgramController programController, Sector[][] grid) {
-        this.programController = programController;
+    public GameManager(Sector[][] grid) {
+
         battleGrid = grid;
 
     }
