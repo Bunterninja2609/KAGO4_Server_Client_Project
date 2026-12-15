@@ -96,7 +96,7 @@ public class ProgramController {
     }
 
     /***
-     * Gets called by the PreGameManger after processing the pre game data and the clients
+     * Gets called by the PreGameManager after processing the pre game data and the clients
      * @param grid int[2] with the width and height of the game grid
      */
     public void startGame(Sector[][] grid){
