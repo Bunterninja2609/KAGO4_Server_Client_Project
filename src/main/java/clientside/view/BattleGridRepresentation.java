@@ -69,8 +69,8 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
         double ly2 = -10e20;
         drawTool.setCurrentColor(new Color(18, 78, 137));
         drawTool.drawFilledRectangle(0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT);
-        int leftMostIndex = (int)(0 + offsetX/tileSize);
-        int topMostIndex = (int)(0 + offsetY/tileSize);
+        int leftMostIndex = (int)Math.max(0 + offsetX/tileSize, 0);
+        int topMostIndex = (int)Math.max(0 + offsetY/tileSize, 0);
         int rightMostIndex = (int)(Config.WINDOW_WIDTH - offsetX/tileSize);
         int bottomMostIndex = (int)(Config.WINDOW_HEIGHT - offsetY/tileSize);
         for (int i = leftMostIndex; i < Math.min(rightMostIndex, grid.length); i++) {
@@ -141,12 +141,16 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
     public void mousePressed(MouseEvent e){
         if (e.getButton() == MouseEvent.BUTTON1 && ProgramController.Instance.getGameManager().isAtTurn()){
             //hit && !destroyed && isShip
-            Sector sector = grid[(int)Math.clamp(e.getX()/tileSize + (offsetX), 0, grid.length)][(int)Math.clamp(e.getY()/tileSize + offsetY, 0, grid[0].length)];
+            int sx = (int)Math.clamp(e.getX()/tileSize + (offsetX), 0, grid.length);
+            int sy = (int)Math.clamp(e.getY()/tileSize, (offsetY), 0);
+            Sector sector = grid[sx][sy];
             if(sector != null) {
                 if(ProgramController.Instance.getGameManager().getLaunchSector() == null) {
                     ProgramController.Instance.getGameManager().chooseLaunchSector(sector);
+                    ProgramController.Instance.getGameManager().chooseLaunchCoords(sx, sy);
                 }else{
                     ProgramController.Instance.getGameManager().chooseTargetSector(sector);
+                    ProgramController.Instance.getGameManager().chooseTargetCoords(sx, sy);
                 }
             }
         }

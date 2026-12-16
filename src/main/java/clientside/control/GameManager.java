@@ -1,8 +1,12 @@
 package clientside.control;
 
+import clientside.view.BattleGridRepresentation;
+import clientside.view.ClientUI;
 import general.model.Attack;
 import general.model.Player;
 import general.model.Sector;
+import general.model.network.UserData;
+import general.network.NetworkCode;
 
 public class GameManager {
     private Player playerAtTurn;
@@ -18,14 +22,16 @@ public class GameManager {
     private int bufferedAttackY;
     private Attack bufferedAttack;
 
+    private int launchX, launchY;
+    private int targetX, targetY;
+
     public GameManager(Sector[][] grid) {
 
         battleGrid = grid;
 
     }
     public void startRound() {
-        if(playerAtTurn == ProgramController.Instance.getPlayer()){
-
+        if(UserData.of(playerAtTurn) == ProgramController.Instance.getClient().getSelf()){
             isAtTurn = true;
         }else{
             isAtTurn = false;
@@ -56,8 +62,9 @@ public class GameManager {
         }
     }
     public void takeTurn(Attack attack) {
-        System.out.println("Player " + ProgramController.Instance.getPlayer().getName() + " took turn");
+        System.out.println("Player " + ProgramController.Instance.getClient().getSelf().username() + " took turn");
         //TODO send turn to server (start point, end point, attackType, payloadType);
+        ProgramController.Instance.getClient().send(NetworkCode.CLIENT_TAKE_TURN, launchX, launchY, targetX, targetY, attack, 0);
         launchSector = null;
         targetSector = null;
     }
@@ -66,6 +73,14 @@ public class GameManager {
     }
     public void chooseTargetSector(Sector targetSector) {
         this.targetSector = targetSector;
+    }
+    public void chooseLaunchCoords(int x, int y) {
+        launchX = x;
+        launchY = y;
+    }
+    public void chooseTargetCoords(int x, int y) {
+        targetX = x;
+        targetY = y;
     }
 
     public Sector getLaunchSector() {
@@ -88,4 +103,12 @@ public class GameManager {
         this.bufferedAttackX = x;
         this.bufferedAttackY = y;
     }
+    public void setPlayerAtTurn(Player player) {
+        System.out.println("[Client] Player " + player.getName() + " at turn");
+        this.playerAtTurn = player;
+        if(UserData.of(playerAtTurn) == ProgramController.Instance.getClient().getSelf()){
+            isAtTurn = true;
+        }
+    }
+
 }

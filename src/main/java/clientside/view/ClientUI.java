@@ -8,6 +8,7 @@ import clientside.control.ProgramController;
 import general.Config;
 import general.model.Attack;
 import general.model.Player;
+import general.model.network.UserData;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -42,17 +43,17 @@ public class ClientUI extends InteractiveGraphicalObject {
     private void drawPlayers(DrawTool drawTool, double x, double y) {
         double margin = 10;
         double lineHeight = 12;
-        ProgramController.Instance.getPlayers().toFirst();
+        //ProgramController.Instance.getPlayers().toFirst();
         int pIndex = 0;
-        while(ProgramController.Instance.getPlayers().hasAccess()){
-            Player p = ProgramController.Instance.getPlayers().getContent();
+        for(UserData uD : ProgramController.Instance.getClient().getUsers()){
+            //Player p = ProgramController.Instance.getPlayers().getContent();
             drawTool.setCurrentColor(new Color(255, 0, 0));
-            if (p == ProgramController.Instance.getPlayer()){
+            if (uD == ProgramController.Instance.getClient().getSelf()){
                 drawTool.setCurrentColor(new Color(255, 179, 0));
             }
-            drawTool.drawText(x + margin, y + (pIndex+1)*lineHeight + margin, "" + p.getName());
+            drawTool.drawText(x + margin, y + (pIndex+1)*lineHeight + margin, "" + uD.username());
 
-            ProgramController.Instance.getPlayers().next();
+            //ProgramController.Instance.getPlayers().next();
             pIndex++;
         }
     }

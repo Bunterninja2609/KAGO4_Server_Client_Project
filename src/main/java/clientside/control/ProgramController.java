@@ -9,6 +9,7 @@ import general.Config;
 
 import general.model.Player;
 import general.model.Sector;
+import general.model.network.UserData;
 import general.view.ConnectionWindow;
 
 import java.awt.image.BufferedImage;
@@ -32,13 +33,12 @@ public class ProgramController {
     private ConnectionWindow connectionWindow;
     private PreGameManager preGameManager;
     private GameManager gameManager;
-    private Player player;
 
     public static  ProgramController Instance;
 
     private ClientUI clientUI;
     private ClientPregameUI clientPregameUI;
-    private List<Player> players;
+    private UserData[] users;
     private BattleGridRepresentation battleGridRepresentation;
 
     private static double WORLD_TIMER = 0;
@@ -57,7 +57,8 @@ public class ProgramController {
         clientPregameUI = new ClientPregameUI();
         clientUI = new ClientUI();
         Instance = this;
-        players = new List<>();
+
+        /*
         for (int i = 0; i < 20; i++) {
             players.append(new Player(i, "player" + i, "128.23.74."+(i*i+3*i+2), (int)(i*16-2+Math.sin(i)*i)));
         }
@@ -68,6 +69,8 @@ public class ProgramController {
             }
             players.next();
         }
+
+         */
     }
 
     /**
@@ -80,19 +83,8 @@ public class ProgramController {
 
         viewController.draw(clientPregameUI);
         viewController.register(clientPregameUI);
-        Sector[][] s = new Sector[200][200];
-        for (int i = 0; i < s.length; i++) {
-            for (int j = 0; j < s[0].length; j++) {
-                while (Math.random()<0.8){
-                    players.next();
-                }
-                if (Math.random()<0.2){
-                    s[i][j] = new Sector(players.getContent(), true, false, false, false);
-                }
-                s[i][j] = new Sector(players.getContent(), false, false, false, false);
-            }
-        }
-        startGame(s);
+        users = getClient().getUsers();
+        //startGame(s);
     }
 
     /***
@@ -100,6 +92,7 @@ public class ProgramController {
      * @param grid int[2] with the width and height of the game grid
      */
     public void startGame(Sector[][] grid){
+        System.out.println("Starting game (Client)");
         gameManager = new GameManager(grid);
         preGameManager = null;
         battleGridRepresentation = new BattleGridRepresentation(grid, 32, 0,0);
@@ -127,17 +120,17 @@ public class ProgramController {
         return preGameManager;
     }
 
-    public Player getPlayer(){
-        return player;
-    }
-    public List<Player> getPlayers(){
-        return players;
-    }
     public static double getWorldTimer(){
         return WORLD_TIMER;
     }
 
     public GameManager getGameManager() {
         return gameManager;
+    }
+    public ClientUI getClientUI() {
+        return clientUI;
+    }
+    public BattleGridRepresentation getBattleGridRepresentation() {
+        return battleGridRepresentation;
     }
 }

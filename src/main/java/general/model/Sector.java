@@ -12,7 +12,7 @@ public class Sector {
     private boolean destroyed;
     private boolean visible; // nicht für Server benötigt
 
-    private BufferedImage texture; //TODO implement as Bytes
+    //private BufferedImage texture; //TODO implement as Bytes
     private boolean isShip;
 
     private boolean canLaunchPlanes;
@@ -61,7 +61,7 @@ public class Sector {
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
-
+/*
     public BufferedImage getTexture() {
         return texture;
     }
@@ -69,6 +69,8 @@ public class Sector {
     public void setTexture(BufferedImage texture) {
         this.texture = texture;
     }
+
+ */
 
     public boolean isShip() {
         return isShip;

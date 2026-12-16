@@ -1,22 +1,28 @@
 package serverside.control;
 
 import KAGO_framework.model.abitur.datenstrukturen.List;
+import clientside.control.ProgramController;
 import general.model.Attack;
 import general.model.Player;
 import general.model.Sector;
+import general.network.NetworkCode;
 
 public class GameManager {
     private Sector[][] battleGrid;
     private Player playerAtTurn;
     private List<Player> players;
-    public GameManager() {
+    public GameManager(Sector[][] battleGrid) {
         players = ServerController.Instance.getPlayers();
         players.toFirst();
+        this.battleGrid = battleGrid;
+        ServerController.Instance.getServer().sendToPlayers(NetworkCode.SERVER_START_GAME, (Object) battleGrid);
         startRound(players.getContent());
     }
     private void startRound(Player pPlayer) {
         playerAtTurn = pPlayer;
-        //TODO notify players whos on turn now
+        ServerController.Instance.getServer().sendToPlayers(NetworkCode.SERVER_SET_TURN, pPlayer);
+        System.out.println("[Server] Player " + pPlayer.getName() + " at turn");
+
         players.next();
         if(!players.hasAccess()){
             players.toFirst();
@@ -25,13 +31,13 @@ public class GameManager {
     public void hit(int x, int y) {
         battleGrid[x][y].setHit(true);
         //TODO notify owner of hit field
-        //TODO move to next player
+
     }
     public void makeVisible(int x, int y) {
         battleGrid[x][y].setVisible(true);
     }
     public void attack(int x, int y, Attack attack) {
-        //TODO send attack to clients
+        ServerController.Instance.getServer().sendToPlayers(NetworkCode.SERVER_ATTACK, x, y, attack);
         for (int ix = 0; ix < attack.getPattern().length; ix++) {
             for (int iy = 0; iy < attack.getPattern()[0].length; iy++) {
                 int cx = x + ix - attack.getPattern().length/2;
@@ -47,6 +53,10 @@ public class GameManager {
             }
         }
     }
+    private void animateAttack(int sx, int sy, int tx, int ty, byte payloadType) {
+
+        ServerController.Instance.getServer().sendToPlayers(NetworkCode.SERVER_ANIMATE_ATTACK, sx, sy, tx, ty, payloadType);
+    }
 
 
 
@@ -54,6 +64,7 @@ public class GameManager {
         boolean launchSectorHasAbilities = (!attack.isUsesHelicopter() || battleGrid[fromX][fromY].canLaunchHelicopter() && !attack.isUsesPlane() || battleGrid[fromX][fromY].canLaunchPlanes());
         boolean launchSectorIsNotHit = !battleGrid[fromX][fromY].isHit();
         if(launchSectorHasAbilities && launchSectorIsNotHit) {
+            animateAttack(fromX, fromY, toX, toY, payloadType);
             attack(toX, toY, attack);
         }else{
             //TODO Notify Player that turn is not valid

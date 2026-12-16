@@ -4,6 +4,8 @@ import KAGO_framework.control.ViewController;
 import KAGO_framework.model.abitur.datenstrukturen.List;
 import general.Config;
 import general.model.Player;
+import general.model.Sector;
+import general.network.NetworkCode;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -25,6 +27,8 @@ public class ServerController {
     private GameManager gameManager;
     private PreGameManager preGameManager;
     public static ServerController Instance;
+    private double timer = 0.0;
+    private boolean gameHasLaunched = false;
 
 
     /**
@@ -37,6 +41,7 @@ public class ServerController {
     public ServerController(ViewController viewController){
         this.viewController = viewController;
         Instance = this;
+
     }
 
     /**
@@ -48,6 +53,7 @@ public class ServerController {
         server = new GameServer(Config.SERVER_PORT);
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         //viewController.draw();
+        //startGame();
     }
 
     /**
@@ -55,10 +61,14 @@ public class ServerController {
      * @param dt Zeit seit letztem Frame in Sekunden
      */
     public void updateProgram(double dt){
+        timer += dt;
+        if(timer > 3 && !gameHasLaunched){
 
+            startGame();
+        }
     }
 
-    public void startGame(int subgridCount, int subgridWidth, int subgridHeight) {
+    public void startPreGame(int subgridCount, int subgridWidth, int subgridHeight) {
         server.startGame(subgridCount, subgridWidth, subgridHeight);
     }
 
@@ -68,5 +78,23 @@ public class ServerController {
 
     public List<Player> getPlayers(){
         return server.getPlayers();
+    }
+    public GameManager getGameManager() {
+        return gameManager;
+    }
+    public void startGame(){
+        Sector[][] s = new Sector[20][20];
+        for (int i = 0; i < s.length; i++) {
+            for (int j = 0; j < s[0].length; j++) {
+
+                if (Math.random()<0.2){
+                    s[i][j] = new Sector(new Player(0,"0","0",0), true, false, false, false);
+                }
+                s[i][j] = new Sector(new Player(0,"0","0",0), false, false, false, false);
+            }
+        }
+        System.out.println("Starting game (Server)");
+        server.sendToPlayers(NetworkCode.SERVER_START_GAME, (Object) s);
+        gameHasLaunched = true;
     }
 }

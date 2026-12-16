@@ -1,5 +1,8 @@
 package general.network;
 
+import general.model.Attack;
+import general.model.Player;
+import general.model.Sector;
 import general.model.network.UserData;
 
 // Typen der Parameter immer als Klasse angeben, also Integer.class statt int.class
@@ -23,8 +26,17 @@ public enum NetworkCode {
 
     // Spielstart
     // parameter: anzahl subgrids, width, height
-    SERVER_SUBGRID_SIZE(0x10, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class);
-
+    SERVER_SUBGRID_SIZE(0x10, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class),
+    SERVER_START_GAME(0x29, NetworkCodeType.SERVER_TO_CLIENT, Sector[][].class),
+    //Game
+    // parameter: launch x und y, target x und y, attack type, payload type
+    CLIENT_TAKE_TURN(0x30, NetworkCodeType.CLIENT_TO_SERVER, Integer.class, Integer.class, Integer.class, Integer.class, Attack.class, Byte.class),
+    // parameter: target x und y, attack type
+    SERVER_ATTACK(0x31, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Attack.class),
+    // parameter: launch x und y, target x und y, payload type
+    SERVER_ANIMATE_ATTACK(0x32, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class, Integer.class, Byte.class),
+    // parameter: player now at turn
+    SERVER_SET_TURN(0x33, NetworkCodeType.SERVER_TO_CLIENT, Player.class);
     public static final String DENIED_INVALID_USERNAME = "Eindeutigen Username eingeben";
     public static final String DENIED_USERNAME_TAKEN = "Anderen Username wählen";
 
