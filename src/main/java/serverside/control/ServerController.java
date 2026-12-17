@@ -70,18 +70,15 @@ public class ServerController {
 
     public void startPreGame(int subgridCount, int subgridWidth, int subgridHeight) {
         server.startGame(subgridCount, subgridWidth, subgridHeight);
+        preGameManager = new PreGameManager(subgridCount, subgridWidth, subgridHeight);
     }
 
-    public GameServer getServer() {
-        return server;
-    }
-
+    public GameServer getServer() {return server;}
     public List<Player> getPlayers(){
         return server.getPlayers();
     }
-    public GameManager getGameManager() {
-        return gameManager;
-    }
+    public GameManager getGameManager() {return gameManager;}
+
     public void startGame(){
         Sector[][] s = new Sector[20][20];
         for (int i = 0; i < s.length; i++) {
