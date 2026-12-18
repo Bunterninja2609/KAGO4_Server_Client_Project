@@ -24,9 +24,32 @@ public class PreGameManager {
         this.subgridHeight = height;
     }
 
-    public void addCell(int subgrid, int x, int y, ShipType shipType, boolean isVertical){
-        PreGameCell newCell = new PreGameCell(x, y, shipType, isVertical);
+    /**
+     * Adds or updates a PreGameCell in a subgrid. <br>
+     * Info: For ships only the top left cell is filled with information, for minimizing the pre game data exchange. <br>
+     * The server knows the needed length and visualization for the shipTypes. Only the shipType and direction is needed.
+     * @param subgrid the selected subgrid starting with 0 and ending with subgridCount-1
+     * @param x the x-ccordinate starting with 0 and ending with subgridWidth-1
+     * @param y the y-ccordinate starting with 0 and ending with subgridHeight-1
+     * @param shipType the type of ship which is placed here
+     * @param isVertical whether the ship is directed horizontally (false) or vertically (true)
+     */
+    public void setCell(int subgrid, int x, int y, ShipType shipType, boolean isVertical){
+        // Clamping the parameters to the possible intervall
         int subgridNr = Math.clamp(subgrid, 0, subgridCount);
+        int xCoord = Math.clamp(x, 0, subgridWidth);
+        int yCoord = Math.clamp(y, 0, subgridHeight);
+
+        // Searching for the cell, in case it exists in the list already
+        // ATTENTION: The UI mustn't do errors when setting cells, as a new ship can't begin inside another
+        /*subgrids[subgridNr].toFirst();
+        while (subgrids[subgridNr].hasAccess()){
+            if (subgrids[subgridNr].getContent)
+        }*/
+        // TODO Case update cell implementieren
+
+        // Adding a new cell
+        PreGameCell newCell = new PreGameCell(xCoord, yCoord, shipType, isVertical);
         if (subgrids[subgridNr] == null) subgrids[subgridNr] = new List();
         subgrids[subgridNr].append(newCell);
     }
