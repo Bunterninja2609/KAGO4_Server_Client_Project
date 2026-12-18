@@ -84,9 +84,9 @@ public class ServerController {
         Sector[][] s = new Sector[20][20];
         for (int i = 0; i < s.length; i++) {
             for (int j = 0; j < s[0].length; j++) {
-                s[i][j] = new Sector(new Player(0,"0","0",0), false, true, true, true);
-                if (Math.random()<0.2){
-                    s[i][j] = new Sector(null, true, true, true, true);
+                s[i][j] = new Sector(new Player(0,"0","0",0), false, "  ", true, true, true);
+                if (Math.random()<0.9){
+                    s[i][j] = new Sector(null, true, "a" + ((int) (Math.random() * 4)+1), true, true, true);
                 }
             }
         }

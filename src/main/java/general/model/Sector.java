@@ -13,19 +13,20 @@ public class Sector {
     private boolean destroyed;
     private boolean visible; // nicht für Server benötigt
 
-    //private BufferedImage texture; //TODO implement as Bytes
+    private String texture; //TODO implement as Bytes
     private boolean isShip;
 
     private boolean canLaunchPlanes;
     private boolean canLaunchMissiles;
     private boolean canLaunchHelicopter;
 
-    public Sector(Player player, boolean isShip, boolean canLaunchPlanes, boolean canLaunchMissiles, boolean canLaunchHelicopter) {
+    public Sector(Player player, boolean isShip, String texture, boolean canLaunchPlanes, boolean canLaunchMissiles, boolean canLaunchHelicopter) {
         this.player = player;
         this.hit = false;
         this.destroyed = false;
         this.visible = false;
         this.isShip = isShip;
+        this.texture = texture;
         this.canLaunchPlanes = canLaunchPlanes;
         this.canLaunchMissiles = canLaunchMissiles;
         this.canLaunchHelicopter = canLaunchHelicopter;
@@ -112,11 +113,8 @@ public class Sector {
 
         //dt.drawRectangle(x, y, tileSize);
         dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize);
-        if(isShip){
-            dt.setCurrentColor(new Color(185, 220, 234));
-        } else {
-            dt.setCurrentColor(new Color(31, 122, 255));
-        }
+
+        dt.setCurrentColor(new Color(31, 122, 255));
         dt.drawRectangle(x, y, tileSize, tileSize);
         if(hit){//&& !destroyed && isShip){
             dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize);
@@ -124,6 +122,12 @@ public class Sector {
         if(!visible){
             dt.setCurrentColor(new Color(70, 75, 82, 110));
             dt.drawFilledRectangle(x, y, tileSize, tileSize);
+        }else if(isShip){
+            BufferedImage dText = Textures.INSTANCE.getShipTexture(texture);
+            if(dText != null){
+                dt.drawImageToSize(dText, (int)x, (int)y, tileSize, tileSize);
+
+            }
         }
 
     }
