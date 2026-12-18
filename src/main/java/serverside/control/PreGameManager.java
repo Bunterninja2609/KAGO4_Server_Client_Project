@@ -24,8 +24,10 @@ public class PreGameManager {
         this.subgridHeight = subgridHeight;
     }
 
-    public void receiveSubgrids(){
-
+    public void receiveSubgrids(List<PreGameCell>[] subgrids){
+        // TODO bekommene subgrids an reveivedSubgrids anheften
+        // Methode, die überprüft, ob alle Player Subgrids versendet haben, absonsten (?)
+        // gameGrid erstellen (Algorithmus)
     }
 
 }

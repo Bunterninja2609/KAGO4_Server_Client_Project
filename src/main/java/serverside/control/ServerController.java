@@ -77,6 +77,7 @@ public class ServerController {
     public List<Player> getPlayers(){
         return server.getPlayers();
     }
+    public PreGameManager getPreGameManager(){return preGameManager;}
     public GameManager getGameManager() {return gameManager;}
 
     public void startGame(){

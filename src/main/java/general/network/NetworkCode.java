@@ -2,6 +2,7 @@ package general.network;
 
 import general.model.Attack;
 import general.model.Player;
+import general.model.PreGameCell;
 import general.model.Sector;
 import general.model.network.UserData;
 
@@ -24,11 +25,14 @@ public enum NetworkCode {
     // parameter: user der gegangen ist, restliche user
     SERVER_USER_DISCONNECTED(0x5, NetworkCodeType.SERVER_TO_CLIENT, UserData.class, UserData[].class),
 
-    // Spielstart
+    // PreGame
     // parameter: anzahl subgrids, width, height
     SERVER_SUBGRID_SIZE(0x10, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class),
     SERVER_START_GAME(0x29, NetworkCodeType.SERVER_TO_CLIENT, Sector[][].class),
-    //Game
+    // send subgrids
+    CLIENT_SEND_SUBGRIDS(0x11, NetworkCodeType.CLIENT_TO_SERVER, PreGameCell.class),
+
+    // Game
     // parameter: launch x und y, target x und y, attack type, payload type
     CLIENT_TAKE_TURN(0x30, NetworkCodeType.CLIENT_TO_SERVER, Integer.class, Integer.class, Integer.class, Integer.class, Attack.class, Byte.class),
     // parameter: target x und y, attack type

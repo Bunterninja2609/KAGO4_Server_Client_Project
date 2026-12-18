@@ -3,6 +3,7 @@ package clientside.control;
 import KAGO_framework.model.abitur.datenstrukturen.List;
 import general.model.PreGameCell;
 import general.model.ShipType;
+import general.network.NetworkCode;
 
 public class PreGameManager {
     private final ProgramController programController;
@@ -31,14 +32,12 @@ public class PreGameManager {
     }
 
     public List<PreGameCell>[] getSubgrids(){return subgrids;}
-    public List<PreGameCell> getSubgridByNr(int subgridNr){return subgrids[subgridNr];}
+    public List<PreGameCell> getSubgridByIndex(int subgridNr){return subgrids[subgridNr];}
 
     /**
      * Gets called by the UI when user finishes with designing all subgrids and confirms.
      */
     public void sendSubgrids(){
-
+        programController.getClient().send(NetworkCode.CLIENT_SEND_SUBGRIDS, subgrids);
     }
-
-
 }
