@@ -23,7 +23,8 @@ public class ClientUI extends InteractiveGraphicalObject {
 
 
         debugDraw(drawTool, 10, 10);
-        drawPlayers(drawTool, 210, 10);
+        //drawPlayers(drawTool, 210, 10);
+        drawWhosAtTurn(drawTool,width/2, 0);
     }
     private void debugDraw(DrawTool drawTool, double x, double y) {
         double margin = 10;
@@ -55,6 +56,19 @@ public class ClientUI extends InteractiveGraphicalObject {
 
             //ProgramController.Instance.getPlayers().next();
             pIndex++;
+        }
+    }
+    private void drawWhosAtTurn(DrawTool drawTool, double x, double y) {
+        double w = 150;
+        double h = 16;
+        double m = 2;
+        drawTool.setCurrentColor(new Color(255, 255, 255));
+        drawTool.drawFilledRectangle(x-w/2, y, w, h);
+        drawTool.setCurrentColor(new Color(0, 0, 0));
+        if(ProgramController.Instance.getGameManager().isAtTurn()){
+            drawTool.drawText(x - w/2+m, y+h-m, "Its your turn!");
+        }else{
+            drawTool.drawText(x - w/2+m, y+h-m, "Its " + ProgramController.Instance.getGameManager().getPlayerAtTurn() +"'s turn!");
         }
     }
     private void drawAttacks(DrawTool drawTool, double x, double y) {

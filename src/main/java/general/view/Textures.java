@@ -19,6 +19,41 @@ public class Textures {
     private BufferedImage destroyerTexture;
     private BufferedImage helipadTexture;
     private BufferedImage gunshipTexture;
+
+    private BufferedImage destroyedAircraftCarrierTexture;
+    private BufferedImage destroyedDestroyerTexture;
+    private BufferedImage destroyedHelipadTexture;
+    private BufferedImage destroyedGunshipTexture;
+
+    private BufferedImage aircraftCarrierTexture1;
+    private BufferedImage aircraftCarrierTexture2;
+    private BufferedImage aircraftCarrierTexture3;
+    private BufferedImage aircraftCarrierTexture4;
+
+    private BufferedImage destroyerTexture1;
+    private BufferedImage destroyerTexture2;
+    private BufferedImage destroyerTexture3;
+
+    private BufferedImage helipadTexture1;
+    private BufferedImage helipadTexture2;
+
+    private BufferedImage aircraftCarrierTexture1d;
+    private BufferedImage aircraftCarrierTexture2d;
+    private BufferedImage aircraftCarrierTexture3d;
+    private BufferedImage aircraftCarrierTexture4d;
+
+    private BufferedImage destroyerTexture1d;
+    private BufferedImage destroyerTexture2d;
+    private BufferedImage destroyerTexture3d;
+
+    private BufferedImage helipadTexture1d;
+    private BufferedImage helipadTexture2d;
+
+    private BufferedImage gunshipTextured;
+
+
+
+
     private Textures() {
         INSTANCE = this;
         waterTextures = new BufferedImage[]{
@@ -48,6 +83,38 @@ public class Textures {
         destroyerTexture = DrawTool.getNewImage("Ships/Destroyer.png");
         helipadTexture = DrawTool.getNewImage("Ships/Helipad.png");
         gunshipTexture = DrawTool.getNewImage("Ships/Gunship.png");
+
+        destroyedAircraftCarrierTexture = DrawTool.getNewImage("Ships/Destroyed/Aircraft Carrier.png");
+        destroyedDestroyerTexture = DrawTool.getNewImage("Ships/Destroyed/Destroyer.png");
+        destroyedHelipadTexture = DrawTool.getNewImage("Ships/Destroyed/Helipad.png");
+        destroyedGunshipTexture = DrawTool.getNewImage("Ships/Destroyed/Gunship.png");
+
+
+
+        aircraftCarrierTexture1 = aircraftCarrierTexture.getSubimage(0,0,32,32);
+        aircraftCarrierTexture2 = aircraftCarrierTexture.getSubimage(0,32,32,32);
+        aircraftCarrierTexture3 = aircraftCarrierTexture.getSubimage(0,64,32,32);
+        aircraftCarrierTexture4 = aircraftCarrierTexture.getSubimage(0,96,32,32);
+
+        destroyerTexture1 = destroyerTexture.getSubimage(0,0,32,32);
+        destroyerTexture2 = destroyerTexture.getSubimage(0,32,32,32);
+        destroyerTexture3 = destroyerTexture.getSubimage(0,64,32,32);
+
+        helipadTexture1 = helipadTexture.getSubimage(0,0,32,32);
+        helipadTexture2 = helipadTexture.getSubimage(0,32,32,32);
+        aircraftCarrierTexture1d = destroyedAircraftCarrierTexture.getSubimage(0,0,32,32);
+        aircraftCarrierTexture2d = destroyedAircraftCarrierTexture.getSubimage(0,32,32,32);
+        aircraftCarrierTexture3d = destroyedAircraftCarrierTexture.getSubimage(0,64,32,32);
+        aircraftCarrierTexture4d = destroyedAircraftCarrierTexture.getSubimage(0,96,32,32);
+/*
+        destroyerTexture1d = destroyedDestroyerTexture.getSubimage(0,0,32,32);
+        destroyerTexture2d = destroyedDestroyerTexture.getSubimage(0,32,32,32);
+        destroyerTexture3d = destroyedDestroyerTexture.getSubimage(0,64,32,32);
+
+        helipadTexture1d = destroyedHelipadTexture.getSubimage(0,0,32,32);
+        helipadTexture2d = destroyedHelipadTexture.getSubimage(0,32,32,32);
+
+ */
     }
     public BufferedImage getWaterTexture() {
         return waterTextures[(int)((ProgramController.getWorldTimer()*10)%4)];
@@ -80,4 +147,72 @@ public class Textures {
         return gunshipTexture;
     }
 
+
+    public BufferedImage getShipTexture(String tile) {
+        if(tile.contains("x")){
+            switch (tile.charAt(0)) {
+                case 'a':
+                    switch (tile.charAt(1)) {
+                        case '1':
+                            return aircraftCarrierTexture1d;
+                        case '2':
+                            return aircraftCarrierTexture2d;
+                        case '3':
+                            return aircraftCarrierTexture3d;
+                        case '4':
+                            return aircraftCarrierTexture4d;
+                    }
+                case 'd':
+                    switch (tile.charAt(1)) {
+                        case '1':
+                            return destroyerTexture1d;
+                        case '2':
+                            return destroyerTexture2d;
+                        case '3':
+                            return destroyerTexture3d;
+                    }
+                case 'h':
+                    switch (tile.charAt(1)) {
+                        case '1':
+                            return helipadTexture1d;
+                        case '2':
+                            return helipadTexture2d;
+                    }
+                case 'g':
+                    return destroyedGunshipTexture;
+            }
+        }
+        switch (tile.charAt(0)) {
+            case 'a':
+                switch (tile.charAt(1)) {
+                    case '1':
+                        return aircraftCarrierTexture1;
+                        case '2':
+                            return aircraftCarrierTexture2;
+                            case '3':
+                                return aircraftCarrierTexture3;
+                                case '4':
+                                    return aircraftCarrierTexture4;
+                }
+            case 'd':
+                switch (tile.charAt(1)) {
+                    case '1':
+                        return destroyerTexture1;
+                        case '2':
+                            return destroyerTexture2;
+                            case '3':
+                                return destroyerTexture3;
+                }
+            case 'h':
+                switch (tile.charAt(1)) {
+                    case '1':
+                        return helipadTexture1;
+                        case '2':
+                            return helipadTexture2;
+                }
+            case 'g':
+                return gunshipTexture;
+        }
+        return null;
+    }
 }

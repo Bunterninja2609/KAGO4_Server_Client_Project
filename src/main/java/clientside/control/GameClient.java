@@ -57,7 +57,7 @@ public class GameClient extends ClientNetworkHandler {
                 }
             }
             case SERVER_ATTACK -> ProgramController.Instance.getGameManager().bufferAttack(response.get(0), response.get(1), response.get(2));
-            case SERVER_ANIMATE_ATTACK -> ProgramController.Instance.getBattleGridRepresentation().startPayloadAnimation(response.get(0), response.get(1), response.get(2), response.get(3), 10, response.get(4));
+            case SERVER_ANIMATE_ATTACK -> ProgramController.Instance.getBattleGridRepresentation().startPayloadAnimation(response.get(0), response.get(1), response.get(2), response.get(3), response.get(4), response.get(5));
             case SERVER_SET_TURN -> ProgramController.Instance.getGameManager().setPlayerAtTurn(response.get(0));
             case SERVER_START_GAME -> ProgramController.Instance.startGame(response.get(0));
             default -> System.err.println("[CLIENT] Unhandled code " + response.code());

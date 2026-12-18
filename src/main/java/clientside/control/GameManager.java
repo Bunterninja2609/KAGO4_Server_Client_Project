@@ -39,10 +39,14 @@ public class GameManager {
 
     }
     public void hit(int x, int y) {
+        x = Math.clamp(x, 0, battleGrid.length - 1);
+        y = Math.clamp(y, 0, battleGrid[0].length - 1);
         battleGrid[x][y].setHit(true);
         makeVisible(x, y);
     }
     public void makeVisible(int x, int y) {
+         x = Math.clamp(x, 0, battleGrid.length-1);
+         y = Math.clamp(y, 0, battleGrid[0].length-1);
         battleGrid[x][y].setVisible(true);
     }
     public void attack(int x, int y, Attack attack) {
@@ -64,7 +68,8 @@ public class GameManager {
     public void takeTurn(Attack attack) {
         System.out.println("Player " + ProgramController.Instance.getClient().getSelf().username() + " took turn");
         //TODO send turn to server (start point, end point, attackType, payloadType);
-        ProgramController.Instance.getClient().send(NetworkCode.CLIENT_TAKE_TURN, launchX, launchY, targetX, targetY, attack, 0);
+        byte payloadType = 0;
+        ProgramController.Instance.getClient().send(NetworkCode.CLIENT_TAKE_TURN, launchX, launchY, targetX, targetY, attack, payloadType);
         launchSector = null;
         targetSector = null;
     }
@@ -99,6 +104,7 @@ public class GameManager {
         attack(bufferedAttackX, bufferedAttackY, bufferedAttack);
     }
     public void bufferAttack(int x, int y, Attack attack) {
+        System.out.println("[Client] recieved and buffered attack");
         this.bufferedAttack = attack;
         this.bufferedAttackX = x;
         this.bufferedAttackY = y;
@@ -106,9 +112,12 @@ public class GameManager {
     public void setPlayerAtTurn(Player player) {
         System.out.println("[Client] Player " + player.getName() + " at turn");
         this.playerAtTurn = player;
-        if(UserData.of(playerAtTurn) == ProgramController.Instance.getClient().getSelf()){
+        if(UserData.of(playerAtTurn).id() == ProgramController.Instance.getClient().getSelf().id()){
             isAtTurn = true;
         }
+    }
+    public Player getPlayerAtTurn() {
+        return playerAtTurn;
     }
 
 }

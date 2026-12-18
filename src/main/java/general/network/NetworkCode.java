@@ -37,8 +37,8 @@ public enum NetworkCode {
     CLIENT_TAKE_TURN(0x30, NetworkCodeType.CLIENT_TO_SERVER, Integer.class, Integer.class, Integer.class, Integer.class, Attack.class, Byte.class),
     // parameter: target x und y, attack type
     SERVER_ATTACK(0x31, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Attack.class),
-    // parameter: launch x und y, target x und y, payload type
-    SERVER_ANIMATE_ATTACK(0x32, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class, Integer.class, Byte.class),
+    // parameter: launch x und y, target x und y, animation time, payload type
+    SERVER_ANIMATE_ATTACK(0x32, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class, Integer.class, Double.class, Byte.class),
     // parameter: player now at turn
     SERVER_SET_TURN(0x33, NetworkCodeType.SERVER_TO_CLIENT, Player.class);
     public static final String DENIED_INVALID_USERNAME = "Eindeutigen Username eingeben";

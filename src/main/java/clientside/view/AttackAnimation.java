@@ -31,11 +31,12 @@ public class AttackAnimation {
         this.sy = sy;
         this.tx = tx;
         this.ty = ty;
-        lifetime = lifetime;
+        this.lifetime = lifetime;
         this.launchType = launchType;
     }
     public void update(double dt) {
         timer += dt;
+        System.out.println("animationTime: " + timer + "s; lifetime: " + lifetime);
         double dx = tx - sx;
         double dy = ty - sy;
         if(timer <= lifetime) {
@@ -53,7 +54,7 @@ public class AttackAnimation {
                 default -> Textures.INSTANCE.getFireTexture();
             };
 
-            drawTool.drawImageToSize(image, (int) cx , (int) cy, (int) tilesize, (int) tilesize);
+            drawTool.drawImageToSize(image, (cx - ox) * tilesize, (cy - oy) * tilesize, tilesize, tilesize);
         }
     }
     public boolean isFinished() {

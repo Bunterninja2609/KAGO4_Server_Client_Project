@@ -1,6 +1,7 @@
 package general.model;
 
 import KAGO_framework.view.DrawTool;
+import clientside.control.ProgramController;
 import general.view.Textures;
 
 import java.awt.*;
@@ -28,6 +29,9 @@ public class Sector {
         this.canLaunchPlanes = canLaunchPlanes;
         this.canLaunchMissiles = canLaunchMissiles;
         this.canLaunchHelicopter = canLaunchHelicopter;
+        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) {
+            visible = true;
+        }
 
     }
 
@@ -105,15 +109,22 @@ public class Sector {
     }
 
     public void draw(DrawTool dt, double x, double y, double tileSize) {
+
+        //dt.drawRectangle(x, y, tileSize);
+        dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize);
         if(isShip){
             dt.setCurrentColor(new Color(185, 220, 234));
         } else {
             dt.setCurrentColor(new Color(31, 122, 255));
         }
-        //dt.drawRectangle(x, y, tileSize);
-        dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize);
-        if(hit && !destroyed && isShip){
+        dt.drawRectangle(x, y, tileSize, tileSize);
+        if(hit){//&& !destroyed && isShip){
             dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize);
         }
+        if(!visible){
+            dt.setCurrentColor(new Color(70, 75, 82, 110));
+            dt.drawFilledRectangle(x, y, tileSize, tileSize);
+        }
+
     }
 }

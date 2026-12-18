@@ -60,6 +60,10 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
         offsetY += movementY*scrollingSpeed*dt;
         movementX = 0;
         movementY = 0;
+        if(attackAnimation != null) {
+            attackAnimation.update(dt);
+
+        }
     }
     @Override
     public void draw(DrawTool drawTool) {
@@ -100,6 +104,7 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
             attackAnimation.draw(drawTool, offsetX, offsetY, tileSize);
             if(attackAnimation.isFinished()){
                 ProgramController.Instance.getGameManager().executeAttack();
+                attackAnimation = null;
             }
         }
 
@@ -119,6 +124,8 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
             zoomingIn = true;
         } else if (key == KeyEvent.VK_SHIFT) {
             zoomingOut = true;
+        } else if (key == KeyEvent.VK_ENTER) {
+
         }
     }
     @Override
@@ -142,7 +149,7 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
         if (e.getButton() == MouseEvent.BUTTON1 && ProgramController.Instance.getGameManager().isAtTurn()){
             //hit && !destroyed && isShip
             int sx = (int)Math.clamp(e.getX()/tileSize + (offsetX), 0, grid.length);
-            int sy = (int)Math.clamp(e.getY()/tileSize, (offsetY), 0);
+            int sy = (int)Math.clamp(e.getY()/tileSize + (offsetY), 0, grid[0].length);
             Sector sector = grid[sx][sy];
             if(sector != null) {
                 if(ProgramController.Instance.getGameManager().getLaunchSector() == null) {
