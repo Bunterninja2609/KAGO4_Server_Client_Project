@@ -1,7 +1,6 @@
-package general.view;
+package serverside.view;
 
 import KAGO_framework.control.MainController;
-import clientside.control.ProgramController;
 import general.Config;
 
 
@@ -27,9 +26,9 @@ public class ConnectionWindow {
     private JSpinner DestroyerInput;
     private JSpinner HelipadInput;
     private JSpinner GunboatInput;
-    private JSpinner spinner5;
-    private JSpinner spinner6;
-    private JSpinner spinner7;
+    private JSpinner subgridsPerPlayerSpinner;
+    private JSpinner subgridHeightSpinner;
+    private JSpinner subgridsWidthSpinner;
 
     private JTextField playerNameInput;
     private JTextField sendMessage;
@@ -54,6 +53,8 @@ public class ConnectionWindow {
                 Config.IS_SERVER = true;
                 Config.USERNAME = hostNameInput.getText();
 
+                configurePreGameSettings();
+
                 Config.STARTING_BUDGET = (Integer) startingBudget.getValue();
                 Config.BUDGET_PER_ROUND = Math.max((Integer) budgetPerRoundInput.getValue(), 1);
 
@@ -72,12 +73,25 @@ public class ConnectionWindow {
                 Config.SERVER_PORT = Integer.parseInt(clientPortField.getText());
                 Config.USERNAME = playerNameInput.getText();
 
+                configurePreGameSettings();
+
 
                 MainController.startFramework();
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }
         });
     }
+
+    private void configurePreGameSettings(){
+        Config.SUBGRIDS_AMOUNT = (int)subgridsPerPlayerSpinner.getValue();
+        Config.SUBGRID_HEIGHT = (int)subgridHeightSpinner.getValue();
+        Config.SUBGRID_WIDTH = (int)subgridsWidthSpinner.getValue();
+
+        Config.DESTROYERS_AMOUNT = (int)DestroyerInput.getValue();
+        Config.HELIPAD_AMOUNT = (int)HelipadInput.getValue();
+        Config.GUNBOAT_AMOUNT = (int)GunboatInput.getValue();
+    }
+
     private void displayServerIP() throws UnknownHostException {
         serverIpDisplay.setText(InetAddress.getLocalHost().getHostAddress());
     }

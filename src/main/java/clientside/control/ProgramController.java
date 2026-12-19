@@ -1,18 +1,14 @@
 package clientside.control;
 
 import KAGO_framework.control.ViewController;
-import KAGO_framework.model.abitur.datenstrukturen.List;
 import clientside.view.BattleGridRepresentation;
 import clientside.view.ClientPregameUI;
 import clientside.view.ClientUI;
 import general.Config;
 
-import general.model.Player;
 import general.model.Sector;
 import general.model.network.UserData;
-import general.view.ConnectionWindow;
-
-import java.awt.image.BufferedImage;
+import serverside.view.ConnectionWindow;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -30,7 +26,6 @@ public class ProgramController {
     // Referenzen
     private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
     private GameClient client;
-    private ConnectionWindow connectionWindow;
     private PreGameManager preGameManager;
     private GameManager gameManager;
 

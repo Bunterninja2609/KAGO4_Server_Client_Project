@@ -57,7 +57,7 @@ public class GameServer extends ServerNetworkHandler {
         }
     }
 
-    public void startGame(int subgridCount, int width, int height) {
+    public void startPreGame(int subgridCount, int width, int height) {
         validateSubgridSize(subgridCount, width, height);
         sendToPlayers(NetworkCode.SERVER_SUBGRID_SIZE, subgridCount, width, height);
     }

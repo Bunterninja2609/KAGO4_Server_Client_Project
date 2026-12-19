@@ -1,4 +1,4 @@
-import general.view.ConnectionWindow;
+import serverside.view.ConnectionWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,7 +22,7 @@ public class MainProgram {
         frame = new JFrame();
         frame.setContentPane(window.getMainPane());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setPreferredSize(new Dimension(500, 300));
+        frame.setPreferredSize(new Dimension(720, 500));
         frame.pack();
         frame.setVisible(true);
     }

@@ -18,7 +18,9 @@ import general.network.NetworkCode;
 public class ServerController {
 
     //Attribute
-
+    private double timer = 0.0;
+    private boolean gameHasLaunched = false;
+    private boolean preGameHasLaunched;
 
     // Referenzen
     private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
@@ -27,8 +29,6 @@ public class ServerController {
     private GameManager gameManager;
     private PreGameManager preGameManager;
     public static ServerController Instance;
-    private double timer = 0.0;
-    private boolean gameHasLaunched = false;
 
 
     /**
@@ -62,15 +62,13 @@ public class ServerController {
      */
     public void updateProgram(double dt){
         timer += dt;
-        if(timer > 3 && !gameHasLaunched){
-
-            startGame();
-        }
+        if(timer > 3 && !preGameHasLaunched) startPreGame(Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT);
     }
 
     public void startPreGame(int subgridCount, int subgridWidth, int subgridHeight) {
-        server.startGame(subgridCount, subgridWidth, subgridHeight);
+        server.startPreGame(subgridCount, subgridWidth, subgridHeight);
         preGameManager = new PreGameManager(subgridCount, subgridWidth, subgridHeight);
+        preGameHasLaunched = true;
     }
 
     public GameServer getServer() {return server;}
@@ -80,8 +78,8 @@ public class ServerController {
     public PreGameManager getPreGameManager(){return preGameManager;}
     public GameManager getGameManager() {return gameManager;}
 
-    public void startGame(){
-        Sector[][] s = new Sector[20][20];
+    public void startGame(Sector[][] s){
+        // Sector[][] s = new Sector[20][20];
         for (int i = 0; i < s.length; i++) {
             for (int j = 0; j < s[0].length; j++) {
                 s[i][j] = new Sector(new Player(0,"0","0",0), false, "  ", true, true, true);

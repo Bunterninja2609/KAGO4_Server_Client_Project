@@ -16,7 +16,6 @@ public class PreGameManager {
     private volatile int subgridHeight;
 
     private List<PreGameCell>[] receivedSubgrids;
-    private Sector[][] gameGrid;
 
     private List<SubgridRecord> subgridRecords;
 
@@ -29,15 +28,15 @@ public class PreGameManager {
     public PreGameManager(int subgridCount, int subgridWidth, int subgridHeight){
         this.controller = ServerController.Instance;
         this.server = controller.getServer();
+
         this.subgridCount = subgridCount;
-        this.receivedSubgrids = new List[subgridCount];
         this.subgridWidth = subgridWidth;
         this.subgridHeight = subgridHeight;
+        this.receivedSubgrids = new List[subgridCount];
     }
 
     public void receiveSubgrids(String pClientIP, int pClientPort, List<PreGameCell>[] newSubgrids){
         List<Player> players = server.getPlayers();
-        if (receivedSubgrids == null) receivedSubgrids = new List[]{};
 
         if (subgridRecords == null){
             // Create list with a record for each player
@@ -74,12 +73,28 @@ public class PreGameManager {
             else return;
         }
 
-        createGameGrid();
+        Sector[][] gameGrid = createGameGrid();
+        controller.startGame(gameGrid);
     }
 
-    private void createGameGrid(){
+    /**
+     * Generates a playable game grid by converting the received PreGameCell-subgrids into Sector-subgrids and distributing them randomly across the game grid.
+     */
+    private Sector[][] createGameGrid(){
+        /*
+        IDEE:
+        Es gibt je Subgrid ein Rechteck, dass 10% breiter und höher ist, als ein Subgrid.
+        Die Rechtecke werden im ganzen Grid gleichmäßig angeordnet, mit jeweils einem Sektor Abstand in alle Seiten.
+        Jedes Subgrid wird zufällig in eines der Rechtecke platziert.
+        Für das Platzieren gibt es eine eigene Methode, die die PreGameCells ausließt, die Schiffe erkennt und ins grid einfügt und den Rest als Wasser lässt.
+        Durch den Array receivedSubgrids iterieren und Daten konvertieren, bis alle Subgrids null sind.
+        Zum Schluss das game grid an alle Clients schicken und Game starten.
+        */
 
-        // TODO Aus receivedSubgrids mit Algorithmus Spielfeld generieren
+
+
+
+        return new Sector[1][1]; // TODO return the correct game grid
     }
 
 }

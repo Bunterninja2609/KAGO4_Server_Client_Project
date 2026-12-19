@@ -29,5 +29,13 @@ public class Config {
     // wenn width oder height 1 ist, muss die andere seite mindestens so lang sein
     public static int MIN_SUBGRID_LENGTH_IF_ONE_WIDE = 5;
 
+    // PreGame
+    public static int SUBGRIDS_AMOUNT = 0;
+    public static int SUBGRID_HEIGHT = 0;
+    public static int SUBGRID_WIDTH = 0;
+
+    public static int DESTROYERS_AMOUNT = 0;
+    public static int HELIPAD_AMOUNT = 0;
+    public static int GUNBOAT_AMOUNT = 0;
 
 }
