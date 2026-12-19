@@ -30,7 +30,7 @@ public class GameServer extends ServerNetworkHandler {
         System.out.println("[Server] " + pClientIP + ":" + pClientPort + ": " + response.code());
         switch (response.code()) {
             case CLIENT_CONNECT -> handleConnect(pClientIP, pClientPort, response.get(0));
-            case CLIENT_SEND_SUBGRIDS -> ServerController.Instance.getPreGameManager().receiveSubgrids(response.get(0));
+            case CLIENT_SEND_SUBGRIDS -> ServerController.Instance.getPreGameManager().receiveSubgrids(pClientIP, pClientPort, response.get(0));
             case CLIENT_TAKE_TURN -> ServerController.Instance.getGameManager().takeTurn(response.get(0), response.get(1), response.get(2), response.get(3), response.get(4), response.get(5));
             default -> System.err.println("[Server] Unhandled code " + response.code());
         }
