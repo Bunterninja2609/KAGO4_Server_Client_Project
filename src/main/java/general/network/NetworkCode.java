@@ -1,5 +1,6 @@
 package general.network;
 
+import KAGO_framework.model.abitur.datenstrukturen.List;
 import general.model.Attack;
 import general.model.Player;
 import general.model.PreGameCell;
@@ -30,7 +31,7 @@ public enum NetworkCode {
     SERVER_SUBGRID_SIZE(0x10, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class),
     SERVER_START_GAME(0x29, NetworkCodeType.SERVER_TO_CLIENT, Sector[][].class),
     // send subgrids
-    CLIENT_SEND_SUBGRIDS(0x11, NetworkCodeType.CLIENT_TO_SERVER, PreGameCell.class),
+    CLIENT_SEND_SUBGRIDS(0x11, NetworkCodeType.CLIENT_TO_SERVER, List[].class),
 
     // Game
     // parameter: launch x und y, target x und y, attack type, payload type

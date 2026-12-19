@@ -25,33 +25,55 @@ public class PreGameManager {
     }
 
     /**
-     * Adds or updates a PreGameCell in a subgrid. <br>
-     * Info: For ships only the top left cell is filled with information, for minimizing the pre game data exchange. <br>
-     * The server knows the needed length and visualization for the shipTypes. Only the shipType and direction is needed.
-     * @param subgrid the selected subgrid starting with 0 and ending with subgridCount-1
-     * @param x the x-ccordinate starting with 0 and ending with subgridWidth-1
-     * @param y the y-ccordinate starting with 0 and ending with subgridHeight-1
+     * Adds or updates a PreGameCell in a subgrid. <br><br>
+     * INFO: For ships only the top left cell is filled with information, for minimizing the pre game data exchange.
+     * The server knows the needed length and visualization for the shipTypes. Only the shipType and direction is needed. <br><br>
+     * ATTENTION: The UI mustn't do errors when setting cells, e.g. a new ship can't begin inside another <br>
+     * and when moving a ship the old cell needs to be deleted with deleteCell()
+     * @param subgridNr the selected subgrid starting with 0 and ending with subgridCount-1
+     * @param x the x-coordinate starting with 0 and ending with subgridWidth-1
+     * @param y the y-coordinate starting with 0 and ending with subgridHeight-1
      * @param shipType the type of ship which is placed here
      * @param isVertical whether the ship is directed horizontally (false) or vertically (true)
      */
-    public void setCell(int subgrid, int x, int y, ShipType shipType, boolean isVertical){
+    public void setCell(int subgridNr, int x, int y, ShipType shipType, boolean isVertical){
         // Clamping the parameters to the possible intervall
-        int subgridNr = Math.clamp(subgrid, 0, subgridCount);
-        int xCoord = Math.clamp(x, 0, subgridWidth);
-        int yCoord = Math.clamp(y, 0, subgridHeight);
+        subgridNr = Math.clamp(subgridNr, 0, subgridCount);
+        x = Math.clamp(x, 0, subgridWidth);
+        y = Math.clamp(y, 0, subgridHeight);
 
-        // Searching for the cell, in case it exists in the list already
-        // ATTENTION: The UI mustn't do errors when setting cells, as a new ship can't begin inside another
-        /*subgrids[subgridNr].toFirst();
-        while (subgrids[subgridNr].hasAccess()){
-            if (subgrids[subgridNr].getContent)
-        }*/
-        // TODO Case update cell implementieren
+        PreGameCell cell = findCell(subgridNr, x, y);
+        if (cell == null){
+            // Adding a new cell
+            PreGameCell newCell = new PreGameCell(x, y, shipType, isVertical);
+            if (subgrids[subgridNr] == null) subgrids[subgridNr] = new List();
+            subgrids[subgridNr].append(newCell);
+        } else {
+            // Update cell's data
+            cell.setShipType(shipType);
+            cell.setIsVertical(isVertical);
+        }
+    }
 
-        // Adding a new cell
-        PreGameCell newCell = new PreGameCell(xCoord, yCoord, shipType, isVertical);
-        if (subgrids[subgridNr] == null) subgrids[subgridNr] = new List();
-        subgrids[subgridNr].append(newCell);
+    public void deleteCell(int subgridNr, int x, int y){
+        List<PreGameCell> subgrid = subgrids[subgridNr];
+        if (subgrid == null) return;
+        subgrid.toFirst();
+        while (subgrid.hasAccess()){
+            if (subgrid.getContent().getX() == x && subgrid.getContent().getY() == y) subgrid.remove();
+            subgrid.next();
+        }
+    }
+
+    private PreGameCell findCell(int subgridNr, int x, int y){
+        List<PreGameCell> subgrid = subgrids[subgridNr];
+        if (subgrid == null) return null;
+        subgrid.toFirst();
+        while (subgrid.hasAccess()){
+            if (subgrid.getContent().getX() == x && subgrid.getContent().getY() == y) return subgrid.getContent();
+            subgrid.next();
+        }
+        return null;
     }
 
     public List<PreGameCell>[] getSubgrids(){return subgrids;}
