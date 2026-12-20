@@ -147,6 +147,4 @@ public class ConnectionWindow {
     private void createUIComponents() {
         // TODO: place custom component creation code here
     }
-
-    // TODO: Für die Spinner und inputs minimum und maximum erstellen
 }

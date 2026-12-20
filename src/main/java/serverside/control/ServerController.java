@@ -65,9 +65,9 @@ public class ServerController {
         if(timer > 3 && !preGameHasLaunched) startPreGame(Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT);
     }
 
-    public void startPreGame(int subgridCount, int subgridWidth, int subgridHeight) {
-        server.startPreGame(subgridCount, subgridWidth, subgridHeight);
-        preGameManager = new PreGameManager(subgridCount, subgridWidth, subgridHeight);
+    public void startPreGame(int subgridAmount, int subgridWidth, int subgridHeight) {
+        server.startPreGame(subgridAmount, subgridWidth, subgridHeight);
+        preGameManager = new PreGameManager(subgridAmount, subgridWidth, subgridHeight);
         preGameHasLaunched = true;
     }
 

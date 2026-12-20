@@ -8,7 +8,7 @@ import general.network.NetworkCode;
 public class PreGameManager {
     private final ProgramController programController;
 
-    private volatile int subgridCount;
+    private volatile int subgridAmount;
     private volatile int subgridWidth;
     private volatile int subgridHeight;
 
@@ -19,7 +19,7 @@ public class PreGameManager {
     }
 
     public void setSubgridSize(int count, int width, int height) {
-        this.subgridCount = count;
+        this.subgridAmount = count;
         this.subgridWidth = width;
         this.subgridHeight = height;
     }
@@ -30,24 +30,25 @@ public class PreGameManager {
      * The server knows the needed length and visualization for the shipTypes. Only the shipType and direction is needed. <br><br>
      * ATTENTION: The UI mustn't do errors when setting cells, e.g. a new ship can't begin inside another <br>
      * and when moving a ship the old cell needs to be deleted with deleteCell()
-     * @param subgridNr the selected subgrid starting with 0 and ending with subgridCount-1
+     * @param subgridIndex the selected subgrid starting with 0 and ending with subgridCount-1
      * @param x the x-coordinate starting with 0 and ending with subgridWidth-1
      * @param y the y-coordinate starting with 0 and ending with subgridHeight-1
      * @param shipType the type of ship which is placed here
      * @param isVertical whether the ship is directed horizontally (false) or vertically (true)
      */
-    public void setCell(int subgridNr, int x, int y, ShipType shipType, boolean isVertical){
+    public void setCell(int subgridIndex, int x, int y, ShipType shipType, boolean isVertical){
         // Clamping the parameters to the possible intervall
-        subgridNr = Math.clamp(subgridNr, 0, subgridCount);
-        x = Math.clamp(x, 0, subgridWidth);
-        y = Math.clamp(y, 0, subgridHeight);
+        subgridIndex = Math.clamp(subgridIndex, 0, subgridAmount -1);
+        x = Math.clamp(x, 0, subgridWidth-1);
+        y = Math.clamp(y, 0, subgridHeight-1);
 
-        PreGameCell cell = findCell(subgridNr, x, y);
+        PreGameCell cell = findCell(subgridIndex, x, y);
         if (cell == null){
             // Adding a new cell
             PreGameCell newCell = new PreGameCell(x, y, shipType, isVertical);
-            if (subgrids[subgridNr] == null) subgrids[subgridNr] = new List();
-            subgrids[subgridNr].append(newCell);
+            if (subgrids == null) subgrids = new List[subgridAmount];
+            if (subgrids[subgridIndex] == null) subgrids[subgridIndex] = new List();
+            subgrids[subgridIndex].append(newCell);
         } else {
             // Update cell's data
             cell.setShipType(shipType);
@@ -55,18 +56,27 @@ public class PreGameManager {
         }
     }
 
-    public void deleteCell(int subgridNr, int x, int y){
-        List<PreGameCell> subgrid = subgrids[subgridNr];
+    public void deleteCell(int subgridIndex, int x, int y){
+        if (subgrids == null) return;
+        if (subgridIndex < 0 || subgridIndex >= subgrids.length) throw new IllegalArgumentException("Gefragtes subgridIndex für findCell() existiert nicht.");
+
+        List<PreGameCell> subgrid = subgrids[subgridIndex];
         if (subgrid == null) return;
         subgrid.toFirst();
         while (subgrid.hasAccess()){
-            if (subgrid.getContent().getX() == x && subgrid.getContent().getY() == y) subgrid.remove();
-            subgrid.next();
+            if (subgrid.getContent().getX() == x && subgrid.getContent().getY() == y) {
+                subgrid.remove();
+                break;
+            }
+            else subgrid.next();
         }
     }
 
-    private PreGameCell findCell(int subgridNr, int x, int y){
-        List<PreGameCell> subgrid = subgrids[subgridNr];
+    private PreGameCell findCell(int subgridIndex, int x, int y){
+        if (subgrids == null) return null;
+        if (subgridIndex < 0 || subgridIndex >= subgrids.length) throw new IllegalArgumentException("Gefragtes subgridIndex für findCell() existiert nicht.");
+
+        List<PreGameCell> subgrid = subgrids[subgridIndex];
         if (subgrid == null) return null;
         subgrid.toFirst();
         while (subgrid.hasAccess()){
@@ -77,12 +87,13 @@ public class PreGameManager {
     }
 
     public List<PreGameCell>[] getSubgrids(){return subgrids;}
-    public List<PreGameCell> getSubgridByIndex(int subgridNr){return subgrids[subgridNr];}
+    public List<PreGameCell> getSubgridByIndex(int subgridIndex){return subgrids[subgridIndex];}
 
     /**
      * Gets called by the UI when user finishes with designing all subgrids and confirms.
      */
     public void sendSubgrids(){
+        if (subgrids == null) throw new RuntimeException(subgridAmount + " subgrids need to be designed before sending them to the host. Currently there are none designed.");
         programController.getClient().send(NetworkCode.CLIENT_SEND_SUBGRIDS, subgrids);
     }
 }
