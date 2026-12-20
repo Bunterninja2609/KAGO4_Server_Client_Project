@@ -4,6 +4,7 @@ import KAGO_framework.control.ViewController;
 import clientside.view.BattleGridRepresentation;
 import clientside.view.ClientPregameUI;
 import clientside.view.ClientUI;
+import clientside.view.SubgridRepresentation;
 import general.Config;
 
 import general.model.Sector;
@@ -33,6 +34,7 @@ public class ProgramController {
 
     private ClientUI clientUI;
     private ClientPregameUI clientPregameUI;
+    private SubgridRepresentation subgridRepresentation;
     private UserData[] users;
     private BattleGridRepresentation battleGridRepresentation;
 
@@ -52,6 +54,7 @@ public class ProgramController {
         clientPregameUI = new ClientPregameUI();
         clientUI = new ClientUI();
         Instance = this;
+        subgridRepresentation = new SubgridRepresentation();
 
         /*
         for (int i = 0; i < 20; i++) {
@@ -76,8 +79,13 @@ public class ProgramController {
         System.out.println("Starting program (Client)");
         client = new GameClient(Config.SERVER_IP, Config.SERVER_PORT);
 
+        viewController.register(subgridRepresentation);
+        viewController.draw(subgridRepresentation);
+
         viewController.draw(clientPregameUI);
         viewController.register(clientPregameUI);
+
+
         users = getClient().getUsers();
         //startGame(s);
     }
@@ -127,5 +135,9 @@ public class ProgramController {
     }
     public BattleGridRepresentation getBattleGridRepresentation() {
         return battleGridRepresentation;
+    }
+
+    public ClientPregameUI getClientPregameUI() {
+        return clientPregameUI;
     }
 }

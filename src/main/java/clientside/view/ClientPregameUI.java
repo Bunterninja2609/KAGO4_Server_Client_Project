@@ -3,6 +3,7 @@ package clientside.view;
 import KAGO_framework.model.InteractiveGraphicalObject;
 import KAGO_framework.view.DrawTool;
 import general.Config;
+import general.model.ShipType;
 import general.view.Textures;
 
 import java.awt.event.KeyEvent;
@@ -58,5 +59,19 @@ public class ClientPregameUI extends InteractiveGraphicalObject {
             //TODO delete ship
         }
 
+    }
+
+    public ShipType getShipType() {
+        switch (selectedShip) {
+            case 3:
+                return ShipType.AIRCRAFT_CARRIER;
+                case 2:
+                    return ShipType.DESTROYER;
+                    case 1:
+                        return ShipType.HELIPAD;
+                        case 0:
+                            return ShipType.GUNSHIP;
+        }
+        return null;
     }
 }

@@ -204,7 +204,7 @@ public class PreGameManager {
             for (int i = 0; i < subgridWidth; i++){
                 for (int j = 0; j < subgridHeight; j++){
                     // TODO @Joshi texture = null für Wasser (?)
-                    subgrid[i][j] = new Sector(true);
+                    subgrid[i][j] = new Sector();
                 }
             }
             return subgrid;
@@ -241,7 +241,7 @@ public class PreGameManager {
         for (int i = 0; i < subgridWidth; i++){
             for (int j = 0; j < subgridHeight; j++){
                 // TODO @Joshi texture = null für Wasser (?)
-                if (subgrid[i][j] == null) subgrid[i][j] = new Sector(true);
+                if (subgrid[i][j] == null) subgrid[i][j] = new Sector();
             }
         }
 

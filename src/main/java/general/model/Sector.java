@@ -33,19 +33,12 @@ public class Sector {
         this.canLaunchMissiles = canLaunchMissiles;
         this.canLaunchHelicopter = canLaunchHelicopter;
         if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) {
-            // TODO @Joshi mögliche Fehlerquelle bei Instanziierung wenn es auf dem Server läuft (?)
-            /*
-            * WARNUNG von Gemini:
-            * Client-Singleton im Server-Code (Sector.java):
-            * Im Konstruktor greifst du auf ProgramController.Instance.getClient().getSelf().id() zu.
-            * Läuft convertSubgrid() auf dem Server, droht eine NullPointerException (oder falsche visible-Flags).
-            */
+
             visible = true;
         }
     }
-    public Sector(boolean onlyWater) {
-        // TODO @Joshi falls es Attribute gibt (visible?), die für Wasser extra gesetzt werden müssen, dann bitte machen
-        //  Ansonsten müsste Wasser sowieso gezeichnet werden und die booleans sind schon false
+    public Sector() {
+
     }
 
 

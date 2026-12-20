@@ -17,6 +17,7 @@ public class GameManager {
     private Sector[][] battleGrid;
 
     private boolean isAtTurn;
+    private Attack selectedAttackType;
 
     private int bufferedAttackX;
     private int bufferedAttackY;
@@ -120,4 +121,11 @@ public class GameManager {
         return playerAtTurn;
     }
 
+    public Attack getSelectedAttackType() {
+        return selectedAttackType;
+    }
+
+    public void setSelectedAttackType(Attack selectedAttackType) {
+        this.selectedAttackType = selectedAttackType;
+    }
 }

@@ -16,9 +16,11 @@ public class PreGameManager {
 
     public PreGameManager(ProgramController programController) {
         this.programController = programController;
+
     }
 
     public void setSubgridSize(int count, int width, int height) {
+        System.out.println("Setting subgrid size " + count + " x " + width + " x " + height);
         this.subgridAmount = count;
         this.subgridWidth = width;
         this.subgridHeight = height;
@@ -72,7 +74,7 @@ public class PreGameManager {
         }
     }
 
-    private PreGameCell findCell(int subgridIndex, int x, int y){
+    public PreGameCell findCell(int subgridIndex, int x, int y){
         if (subgrids == null) return null;
         if (subgridIndex < 0 || subgridIndex >= subgrids.length) throw new IllegalArgumentException("Gefragtes subgridIndex für findCell() existiert nicht.");
 
@@ -87,13 +89,16 @@ public class PreGameManager {
     }
 
     public List<PreGameCell>[] getSubgrids(){return subgrids;}
-    public List<PreGameCell> getSubgridByIndex(int subgridIndex){return subgrids[subgridIndex];}
+    public List<PreGameCell> getSubgridByIndex(int subgridIndex){
+        if(subgrids == null) return null;
+        return subgrids[subgridIndex];
+    }
 
     /**
      * Gets called by the UI when user finishes with designing all subgrids and confirms.
      */
     public void sendSubgrids(){
         if (subgrids == null) throw new RuntimeException(subgridAmount + " subgrids need to be designed before sending them to the host. Currently there are none designed.");
-        programController.getClient().send(NetworkCode.CLIENT_SEND_SUBGRIDS, subgrids);
+        programController.getClient().send(NetworkCode.CLIENT_SEND_SUBGRIDS, (Object) subgrids);
     }
 }

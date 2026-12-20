@@ -89,8 +89,18 @@ public class ClientUI extends InteractiveGraphicalObject {
                 ProgramController.Instance.getGameManager().chooseTargetSector(null);
             }else if(keyCode == KeyEvent.VK_ENTER){
                 if(ProgramController.Instance.getGameManager().getLaunchSector() != null && ProgramController.Instance.getGameManager().getTargetSector() != null){
-                    ProgramController.Instance.getGameManager().takeTurn(Attack.QUICK_STRIKE);
+                    ProgramController.Instance.getGameManager().takeTurn(ProgramController.Instance.getGameManager().getSelectedAttackType());
                 }
+            }else if(keyCode == KeyEvent.VK_1){
+                ProgramController.Instance.getGameManager().setSelectedAttackType(Attack.PRECISION_STRIKE);
+            }else if(keyCode == KeyEvent.VK_2){
+                ProgramController.Instance.getGameManager().setSelectedAttackType(Attack.QUICK_STRIKE);
+            }else if(keyCode == KeyEvent.VK_3){
+                ProgramController.Instance.getGameManager().setSelectedAttackType(Attack.RECONNAISSANCE);
+            }else if(keyCode == KeyEvent.VK_4){
+                ProgramController.Instance.getGameManager().setSelectedAttackType(Attack.CARPET_BOMB);
+            }else if(keyCode == KeyEvent.VK_5){
+                ProgramController.Instance.getGameManager().setSelectedAttackType(Attack.NUKE);
             }
         }
     }
