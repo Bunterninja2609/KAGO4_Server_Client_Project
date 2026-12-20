@@ -118,12 +118,12 @@ public class Sector {
     public void draw(DrawTool dt, double x, double y, double tileSize) {
 
         //dt.drawRectangle(x, y, tileSize);
-        dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize);
+        dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize, 0);
 
         dt.setCurrentColor(new Color(31, 122, 255));
         dt.drawRectangle(x, y, tileSize, tileSize);
         if(hit){//&& !destroyed && isShip){
-            dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize);
+            dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize, 0);
         }
         if(!visible){
             dt.setCurrentColor(new Color(70, 75, 82, 110));
@@ -132,12 +132,14 @@ public class Sector {
             BufferedImage dText = Textures.INSTANCE.getShipTexture(texture);
             if(dText != null){
                 //dt.drawImageToSize(dText, (int)x, (int)y, tileSize, tileSize);
-                dt.drawTransformedImage(
+                /*dt.drawTransformedImage(
                         dText,
                         (int)x, (int)y,
                         isVertical ? -90 : 0,
                         tileSize/dText.getWidth(), tileSize/dText.getHeight() // TODO @Joshi: so richtig, bei transformed?
                 );
+                */
+                dt.drawImageToMaybeFlipped(dText, (int)x, (int)y, tileSize, tileSize, !isVertical);
             }
         }
 

@@ -6,6 +6,7 @@ import general.model.Sector;
 import general.model.Player;
 import general.model.ShipType;
 
+import java.util.LinkedHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class PreGameManager {
@@ -214,9 +215,14 @@ public class PreGameManager {
 
         list.toFirst();
         while(list.hasAccess()){
-            PreGameCell cell = list.getContent();
+            System.out.println("Test2: " + list.getContent());
+            Object cell = list.getContent();
+            LinkedHashMap<String, ?> map = (LinkedHashMap<String, ?>) cell;
+            boolean isVertical = (boolean) map.get("isVertical");
+            double getX = (Double) map.get("x");
+            double getY = (Double) map.get("y");
 
-            ShipType ship = cell.getShipType();
+            ShipType ship = ShipType.getShipTypeByName((String) map.get("shipType")); // cell.getShipType();
             if (ship == null) throw new RuntimeException("shipType im PreGameCell leer, d.h. clientside unerlaubterweise PreGameCell ohne Schiff initialisiert");
             String texture = "";
             switch(ship){
@@ -231,8 +237,11 @@ public class PreGameManager {
                 boolean canLaunchPlanes = containsAny(ship.getCellTypes()[0][i], (byte) 4, (byte) 6, (byte) 7, (byte) 8, (byte) 9);
                 boolean canLaunchMissiles = containsAny(ship.getCellTypes()[0][i], (byte) 3, (byte) 5, (byte) 6, (byte) 9);
                 boolean canLaunchHelicopter = containsAny(ship.getCellTypes()[0][i], (byte) 2, (byte) 5, (byte) 7, (byte) 9);
-                Sector newSector = new Sector(wrapper.player, true, texture+(1+i), cell.getIsVertical(), canLaunchPlanes, canLaunchMissiles, canLaunchHelicopter);
-                subgrid[cell.getX() + i*(cell.getIsVertical() ? 0 : 1)][cell.getY() + i*(cell.getIsVertical() ? 1 : 0)] = newSector;
+                /*Sector newSector = new Sector(wrapper.player, true, texture+(1+i), cell.getIsVertical(), canLaunchPlanes, canLaunchMissiles, canLaunchHelicopter);
+                subgrid[cell.getX() + i*(cell.getIsVertical() ? 0 : 1)][cell.getY() + i*(cell.getIsVertical() ? 1 : 0)] = newSector;*/
+                Sector newSector = new Sector(wrapper.player, true, texture+(1+i), isVertical, canLaunchPlanes, canLaunchMissiles, canLaunchHelicopter);
+                //TODO EDGE CASE
+                subgrid[(int) (getX + i*(isVertical ? 0 : 1))][(int) (getY + i*((boolean) map.get("isVertical") ? 1 : 0))] = newSector;
             }
             list.next();
         }

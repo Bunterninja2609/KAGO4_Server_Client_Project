@@ -92,7 +92,13 @@ public class ServerController {
             }
         }
         */
-
+        for(int i = 0; i < s.length; i++){
+            for(int j = 0; j < s[0].length; j++){
+                if(s[i][j] == null){
+                    s[i][j] = new Sector();
+                }
+            }
+        }
         System.out.println("Starting game (Server)");
         gameManager = new GameManager(s);
 

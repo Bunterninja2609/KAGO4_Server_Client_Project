@@ -66,6 +66,7 @@ public class SubgridRepresentation extends InteractiveGraphicalObject {
     }
     @Override
     public void draw(DrawTool drawTool){
+        if(ProgramController.Instance.getPreGameManager() == null) {return;}
         var subgrid = ProgramController.Instance.getPreGameManager().getSubgridByIndex(subgridIndex);
         if(subgrid != null){
             for (int i = 0; i < Config.SUBGRID_WIDTH; i++) {
@@ -91,7 +92,6 @@ public class SubgridRepresentation extends InteractiveGraphicalObject {
     public void mouseClicked(MouseEvent mouseEvent){
         if(mouseEvent.getButton() == MouseEvent.BUTTON1){
             ProgramController.Instance.getPreGameManager().setCell(subgridIndex, mouseCellX, mouseCellY, ProgramController.Instance.getClientPregameUI().getShipType(), true);
-            System.out.println("pressed key");
         }
     }
     @Override
@@ -111,7 +111,7 @@ public class SubgridRepresentation extends InteractiveGraphicalObject {
         }else if(key == KeyEvent.VK_ENTER){
             ProgramController.Instance.getPreGameManager().sendSubgrids();
         }else if(key == KeyEvent.VK_R){
-            ProgramController.Instance.getPreGameManager().findCell(subgridIndex, mouseCellX, mouseCellY).setIsVertical(ProgramController.Instance.getPreGameManager().findCell(subgridIndex, mouseCellX, mouseCellY).getIsVertical());
+            ProgramController.Instance.getPreGameManager().findCell(subgridIndex, mouseCellX, mouseCellY).setIsVertical(!ProgramController.Instance.getPreGameManager().findCell(subgridIndex, mouseCellX, mouseCellY).getIsVertical());
         }else if(key == KeyEvent.VK_BACK_SPACE || key == KeyEvent.VK_DELETE){
             ProgramController.Instance.getPreGameManager().deleteCell(subgridIndex, mouseCellX, mouseCellY);
         }

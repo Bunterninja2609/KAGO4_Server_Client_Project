@@ -54,7 +54,7 @@ public class AttackAnimation {
                 default -> Textures.INSTANCE.getFireTexture();
             };
 
-            drawTool.drawImageToSize(image, (cx - ox) * tilesize, (cy - oy) * tilesize, tilesize, tilesize);
+            drawTool.drawImageToSize(image, (cx - ox) * tilesize, (cy - oy) * tilesize, tilesize, tilesize, 0);
         }
     }
     public boolean isFinished() {

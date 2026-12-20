@@ -383,8 +383,25 @@ public class DrawTool {
         }
         return image;
     }
-    public void drawImageToSize(BufferedImage bI, double x, double y, double width, double height){
-        drawTransformedImage(bI, x, y,0, width/bI.getWidth(), height/bI.getHeight());
+    public void drawImageToSize(BufferedImage bI, double x, double y, double width, double height, double rotation){
+        drawTransformedImage(bI, x, y,rotation, width/bI.getWidth(), height/bI.getHeight());
+    }
+    public void drawImageToMaybeFlipped(BufferedImage bI, double x, double y, double width, double height, boolean flipped){
+        if(flipped){
+            if (graphics2D!= null){
+                AffineTransform transform = new AffineTransform();
+
+                transform.translate(x - width/bI.getWidth() ,y);
+                if(width/bI.getWidth() > 0 && height/bI.getHeight() > 0) {
+                    transform.scale(width/bI.getWidth(), height/bI.getHeight());
+                }
+                transform.rotate( Math.toRadians(90), 0, 0);
+                graphics2D.drawImage(bI, transform, null);
+            }
+        }else{
+            drawTransformedImage(bI, x, y, 0, width/bI.getWidth(), height/bI.getHeight());
+
+        }
     }
     public void drawTransformedImage(BufferedImage bI, double x, double y, double degrees, double scalex, double scaley){
         if (graphics2D!= null){

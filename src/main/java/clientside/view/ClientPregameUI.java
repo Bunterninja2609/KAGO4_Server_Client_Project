@@ -17,7 +17,7 @@ public class ClientPregameUI extends InteractiveGraphicalObject {
     }
     @Override
     public void draw(DrawTool drawTool) {
-        drawTool.drawImageToSize(Textures.INSTANCE.getPreGameTexture(), 0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT);
+        drawTool.drawImageToSize(Textures.INSTANCE.getPreGameTexture(), 0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT, 0);
         drawShips(drawTool, 12*16*3,16*3);
     }
     public void drawShips(DrawTool drawTool,double dx, double dy){
@@ -25,16 +25,16 @@ public class ClientPregameUI extends InteractiveGraphicalObject {
 
         switch (selectedShip) {
             case 3:
-                drawTool.drawImageToSize(Textures.INSTANCE.getAircraftCarrierTexture(), dx, dy, 32*s, 128*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getAircraftCarrierTexture(), dx, dy, 32*s, 128*s, 0);
             break;
             case 2:
-                drawTool.drawImageToSize(Textures.INSTANCE.getDestroyerTexture(), dx, dy, 32*s,96*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getDestroyerTexture(), dx, dy, 32*s,96*s, 0);
             break;
             case 1:
-                drawTool.drawImageToSize(Textures.INSTANCE.getHelipadTexture(), dx, dy + 32*s, 32*s,64*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getHelipadTexture(), dx, dy + 32*s, 32*s,64*s, 0);
             break;
             case 0:
-                drawTool.drawImageToSize(Textures.INSTANCE.getGunshipTexture(), dx, dy + 64*s, 32*s,32*s);
+                drawTool.drawImageToSize(Textures.INSTANCE.getGunshipTexture(), dx, dy + 64*s, 32*s,32*s, 0);
             break;
         }
     }

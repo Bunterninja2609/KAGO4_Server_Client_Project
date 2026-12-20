@@ -38,4 +38,11 @@ public enum ShipType {
     public byte[][] getCellTypes() {
         return cellTypes;
     }
+
+    public static ShipType getShipTypeByName(String name) {
+        for (ShipType shipType : ShipType.values()) {
+            if (name.equals(shipType.name())) return shipType;
+        }
+        return null;
+    }
 }
