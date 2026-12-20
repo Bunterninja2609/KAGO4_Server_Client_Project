@@ -29,9 +29,10 @@ public enum NetworkCode {
     // PreGame
     // parameter: anzahl subgrids, width, height
     SERVER_SUBGRID_SIZE(0x10, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class),
+    SERVER_SHIPTYPES_AMOUNT(0x11, NetworkCodeType.SERVER_TO_CLIENT, Integer.class, Integer.class, Integer.class, Integer.class),
     SERVER_START_GAME(0x29, NetworkCodeType.SERVER_TO_CLIENT, Sector[][].class),
     // send subgrids
-    CLIENT_SEND_SUBGRIDS(0x11, NetworkCodeType.CLIENT_TO_SERVER, List[].class),
+    CLIENT_SEND_SUBGRIDS(0x12, NetworkCodeType.CLIENT_TO_SERVER, List[].class),
 
     // Game
     // parameter: launch x und y, target x und y, attack type, payload type

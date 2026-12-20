@@ -36,6 +36,7 @@ public class Config {
 
     public static int DESTROYERS_AMOUNT = 0;
     public static int HELIPAD_AMOUNT = 0;
-    public static int GUNBOAT_AMOUNT = 0;
+    public static int GUNSHIP_AMOUNT = 0;
+    public static int AIRCRAFT_CARRIER_AMOUNT = 0;
 
 }

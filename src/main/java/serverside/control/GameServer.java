@@ -57,9 +57,10 @@ public class GameServer extends ServerNetworkHandler {
         }
     }
 
-    public void startPreGame(int subgridCount, int width, int height) {
+    public void startPreGame(int subgridCount, int width, int height, int destroyers, int helipdad, int gunship, int aircraft_carrier) {
         validateSubgridSize(subgridCount, width, height);
         sendToPlayers(NetworkCode.SERVER_SUBGRID_SIZE, subgridCount, width, height);
+        sendToPlayers(NetworkCode.SERVER_SHIPTYPES_AMOUNT, destroyers, helipdad, gunship, aircraft_carrier);
     }
 
     public static void validateSubgridSize(int subgridCount, int width, int height) {

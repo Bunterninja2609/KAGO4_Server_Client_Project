@@ -5,7 +5,6 @@ import KAGO_framework.model.abitur.datenstrukturen.List;
 import general.Config;
 import general.model.Player;
 import general.model.Sector;
-import general.network.NetworkCode;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -62,11 +61,14 @@ public class ServerController {
      */
     public void updateProgram(double dt){
         timer += dt;
-        if(timer > 3 && !preGameHasLaunched) startPreGame(Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT);
+        if(timer > 3 && !preGameHasLaunched) startPreGame(
+                Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT,
+                Config.DESTROYERS_AMOUNT, Config.HELIPAD_AMOUNT, Config.GUNSHIP_AMOUNT, Config.AIRCRAFT_CARRIER_AMOUNT
+        );
     }
 
-    public void startPreGame(int subgridAmount, int subgridWidth, int subgridHeight) {
-        server.startPreGame(subgridAmount, subgridWidth, subgridHeight);
+    public void startPreGame(int subgridAmount, int subgridWidth, int subgridHeight, int destroyers, int helipdad, int gunship, int aircraft_carrier) {
+        server.startPreGame(subgridAmount, subgridWidth, subgridHeight, destroyers, helipdad, gunship, aircraft_carrier);
         preGameManager = new PreGameManager(subgridAmount, subgridWidth, subgridHeight);
         preGameHasLaunched = true;
     }

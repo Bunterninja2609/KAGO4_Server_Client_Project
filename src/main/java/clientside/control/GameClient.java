@@ -56,6 +56,16 @@ public class GameClient extends ClientNetworkHandler {
                     ProgramController.Instance.getPreGameManager().setSubgridSize(count, width, height);
                 }
             }
+            case SERVER_SHIPTYPES_AMOUNT -> {
+                int destroyers = response.<Integer>get(0);
+                int helipad = response.<Integer>get(1);
+                int gunship = response.<Integer>get(2);
+                int aircraft_carrier = response.<Integer>get(3);
+                System.out.printf("[CLIENT] Game starts: %d destroyers, %d helipads, %d gunships, %d aircraft carrier", destroyers, helipad, gunship, aircraft_carrier);
+                if (ProgramController.Instance != null) {
+                    ProgramController.Instance.getPreGameManager().setShipTypesAmount(destroyers, helipad, gunship, aircraft_carrier);
+                }
+            }
             case SERVER_ATTACK -> ProgramController.Instance.getGameManager().bufferAttack(response.get(0), response.get(1), response.get(2));
             case SERVER_ANIMATE_ATTACK -> ProgramController.Instance.getBattleGridRepresentation().startPayloadAnimation(response.get(0), response.get(1), response.get(2), response.get(3), response.get(4), response.get(5));
             case SERVER_SET_TURN -> ProgramController.Instance.getGameManager().setPlayerAtTurn(response.get(0));

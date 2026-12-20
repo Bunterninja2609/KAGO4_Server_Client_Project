@@ -12,11 +12,15 @@ public class PreGameManager {
     private volatile int subgridWidth;
     private volatile int subgridHeight;
 
+    private int destroyersCounter;
+    private int helipadCounter;
+    private int gunshipCounter;
+    private int aircraft_carrierCounter;
+
     private List<PreGameCell>[] subgrids;
 
     public PreGameManager(ProgramController programController) {
         this.programController = programController;
-
     }
 
     public void setSubgridSize(int count, int width, int height) {
@@ -24,6 +28,15 @@ public class PreGameManager {
         this.subgridAmount = count;
         this.subgridWidth = width;
         this.subgridHeight = height;
+    }
+
+    public void setShipTypesAmount(int destroyers, int helipdad, int gunship, int aircraft_carrier){
+        System.out.println("Setting ShipTypes amount: " + destroyers + " destroyers (2) " + helipdad +
+                " helipad (3) " + gunship + " gunship (3) " + aircraft_carrier + " aircraft_carrier (4)");
+        this.destroyersCounter = destroyers;
+        this.helipadCounter = helipdad;
+        this.gunshipCounter = gunship;
+        this.aircraft_carrierCounter = aircraft_carrier;
     }
 
     /**
@@ -55,6 +68,13 @@ public class PreGameManager {
             // Update cell's data
             cell.setShipType(shipType);
             cell.setIsVertical(isVertical);
+        }
+
+        switch(shipType){
+            case ShipType.DESTROYER -> destroyersCounter--;
+            case ShipType.HELIPAD -> helipadCounter--;
+            case ShipType.GUNSHIP -> gunshipCounter--;
+            case ShipType.AIRCRAFT_CARRIER -> aircraft_carrierCounter--;
         }
     }
 
@@ -92,6 +112,15 @@ public class PreGameManager {
     public List<PreGameCell> getSubgridByIndex(int subgridIndex){
         if(subgrids == null) return null;
         return subgrids[subgridIndex];
+    }
+    public int getAvailableShips(ShipType shipType){
+        switch (shipType){
+            case ShipType.DESTROYER: return destroyersCounter;
+            case ShipType.HELIPAD: return helipadCounter;
+            case ShipType.GUNSHIP: return gunshipCounter;
+            case ShipType.AIRCRAFT_CARRIER: return aircraft_carrierCounter;
+            default: return 0;
+        }
     }
 
     /**

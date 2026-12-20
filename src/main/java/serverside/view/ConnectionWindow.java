@@ -25,7 +25,7 @@ public class ConnectionWindow {
     private JSpinner AircraftCarrierInput;
     private JSpinner DestroyerInput;
     private JSpinner HelipadInput;
-    private JSpinner GunboatInput;
+    private JSpinner GunshipInput;
     private JSpinner subgridsPerPlayerSpinner;
     private JSpinner subgridHeightSpinner;
     private JSpinner subgridWidthSpinner;
@@ -133,7 +133,8 @@ public class ConnectionWindow {
 
         Config.DESTROYERS_AMOUNT = (int)DestroyerInput.getValue();
         Config.HELIPAD_AMOUNT = (int)HelipadInput.getValue();
-        Config.GUNBOAT_AMOUNT = (int)GunboatInput.getValue();
+        Config.GUNSHIP_AMOUNT = (int) GunshipInput.getValue();
+        Config.AIRCRAFT_CARRIER_AMOUNT = (int)AircraftCarrierInput.getValue();
     }
 
     private void displayServerIP() throws UnknownHostException {
