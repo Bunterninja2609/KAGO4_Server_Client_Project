@@ -79,7 +79,10 @@ public class ServerController {
     public GameManager getGameManager() {return gameManager;}
 
     public void startGame(Sector[][] s){
-        // Sector[][] s = new Sector[20][20];
+        /*
+        TIPP: Durch neuen Konstruktor von Sector funktioniert dieser Dev-Test nicht mehr (müsste isVertical an 4. Stelle einfügen), alternativ new Sector(true) für nur Wasser
+
+        Sector[][] s = new Sector[20][20];
         for (int i = 0; i < s.length; i++) {
             for (int j = 0; j < s[0].length; j++) {
                 s[i][j] = new Sector(new Player(0,"0","0",0), false, "  ", true, true, true);
@@ -88,6 +91,8 @@ public class ServerController {
                 }
             }
         }
+        */
+
         System.out.println("Starting game (Server)");
         gameManager = new GameManager(s);
 

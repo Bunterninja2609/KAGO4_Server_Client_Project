@@ -13,28 +13,30 @@ public class Sector {
     private boolean destroyed;
     private boolean visible; // nicht für Server benötigt
 
-    private String texture; //TODO implement as Bytes
+    private String texture; //TODO implement as Bytes // dann auch convertSubgrid() in PreGameManager serverside anpassen
     private boolean isShip;
+    private boolean isVertical;
 
     private boolean canLaunchPlanes;
     private boolean canLaunchMissiles;
     private boolean canLaunchHelicopter;
 
-    public Sector(Player player, boolean isShip, String texture, boolean canLaunchPlanes, boolean canLaunchMissiles, boolean canLaunchHelicopter) {
+    public Sector(Player player, boolean isShip, String texture, boolean isVertical, boolean canLaunchPlanes, boolean canLaunchMissiles, boolean canLaunchHelicopter) {
         this.player = player;
         this.hit = false;
         this.destroyed = false;
         this.visible = false;
         this.isShip = isShip;
         this.texture = texture;
+        this.isVertical = isVertical;
         this.canLaunchPlanes = canLaunchPlanes;
         this.canLaunchMissiles = canLaunchMissiles;
         this.canLaunchHelicopter = canLaunchHelicopter;
-        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) {
+        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) { // TODO mögliche Fehlerquelle bei Instanziierung im Client (?)
             visible = true;
         }
-
     }
+    public Sector(boolean onlyWater) {}
 
     public Player getPlayer() {
         return player;
@@ -125,8 +127,13 @@ public class Sector {
         }else if(isShip){
             BufferedImage dText = Textures.INSTANCE.getShipTexture(texture);
             if(dText != null){
-                dt.drawImageToSize(dText, (int)x, (int)y, tileSize, tileSize);
-
+                //dt.drawImageToSize(dText, (int)x, (int)y, tileSize, tileSize);
+                dt.drawTransformedImage(
+                        dText,
+                        (int)x, (int)y,
+                        isVertical ? -90 : 0,
+                        tileSize/dText.getWidth(), tileSize/dText.getHeight() // TODO @Joshi: so richtig?
+                );
             }
         }
 

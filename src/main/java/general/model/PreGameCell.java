@@ -19,9 +19,9 @@ public class PreGameCell {
 
     public int getX() {return x;}
     public int getY() {return y;}
-    public ShipType getType() {return shipType;}
+    public ShipType getShipType() {return shipType;}
     public void setShipType(ShipType shipType){this.shipType = shipType;}
-    public boolean isVertical() {return isVertical;}
+    public boolean getIsVertical() {return isVertical;}
     public void setIsVertical(boolean isVertical){this.isVertical = isVertical;}
 
 }

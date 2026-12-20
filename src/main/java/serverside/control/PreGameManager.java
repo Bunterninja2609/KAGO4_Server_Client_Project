@@ -5,11 +5,9 @@ import general.Config;
 import general.model.PreGameCell;
 import general.model.Sector;
 import general.model.Player;
+import general.model.ShipType;
 
-import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
-
-import static java.lang.Math.sqrt;
 
 public class PreGameManager {
     private final ServerController controller;
@@ -19,13 +17,16 @@ public class PreGameManager {
     private volatile int subgridWidth;
     private volatile int subgridHeight;
 
-    private List<PreGameCell>[] receivedSubgrids;
+    private List<SubgridWrapper> receivedSubgrids;
+    private List<PlayerRecord> playerRecords;
 
-    private List<SubgridRecord> subgridRecords;
+    private int subgridsCount;
 
-    private record SubgridRecord(Player player, boolean sentSubgrids){
-        private SubgridRecord witherSent(){
-            return new SubgridRecord(this.player, true);
+    private record SubgridWrapper(Player player, List<PreGameCell> subgrid){}
+
+    private record PlayerRecord(Player player, boolean sentSubgrids){
+        private PlayerRecord witherSent(){
+            return new PlayerRecord(this.player, true);
         }
     }
 
@@ -36,123 +37,214 @@ public class PreGameManager {
         this.subgridCount = subgridCount;
         this.subgridWidth = subgridWidth;
         this.subgridHeight = subgridHeight;
-        this.receivedSubgrids = new List[subgridCount];
+        this.receivedSubgrids = new List<SubgridWrapper>();
+
+        // Create list with a record for each player for keeping track of who sent in subgrids
+        List<Player> players = server.getPlayers();
+        playerRecords = new List<PlayerRecord>();
+        players.toFirst();
+        while (players.hasAccess()){
+            playerRecords.append(new PlayerRecord(players.getContent(), false));
+            players.next();
+        }
     }
 
     public void receiveSubgrids(String pClientIP, int pClientPort, List<PreGameCell>[] newSubgrids){
-        List<Player> players = server.getPlayers();
+        Player player = server.getPlayer(pClientIP, pClientPort);
+        if (player == null) throw new IllegalArgumentException("Unbekannter Spieler: " + pClientIP + ":" + pClientPort);
 
-        if (subgridRecords == null){
-            // Create list with a record for each player
-
-            if (players == null) throw new RuntimeException("Playerliste ist null");
-            subgridRecords = new List<SubgridRecord>();
-            players.toFirst();
-            while (players.hasAccess()){
-                subgridRecords.append(new SubgridRecord(players.getContent(), false));
-                players.next();
-            }
+        // Add new subgrids to reveivedSubgrids
+        for (int i = 0; i < newSubgrids.length; i++){
+            receivedSubgrids.append(new SubgridWrapper(player, newSubgrids[i]));
+            subgridsCount++;
         }
 
-        // Concat the newSubgrids with the rest of the receivedSubgrids
-        List[] result = Arrays.copyOf(receivedSubgrids, receivedSubgrids.length + newSubgrids.length);
-        System.arraycopy(newSubgrids, 0, receivedSubgrids, receivedSubgrids.length, newSubgrids.length);
-        receivedSubgrids = result;
-
-        // Update the player's record's sent (of the subgrids) to true
-        SubgridRecord record = null;
-        subgridRecords.toFirst();
-        inner: while(subgridRecords.hasAccess()){
-            if (subgridRecords.getContent().player.getIP() == pClientIP && subgridRecords.getContent().player.getPort() == pClientPort){
-                subgridRecords.setContent(subgridRecords.getContent().witherSent());
-                break inner;
+        // Update the player's record
+        PlayerRecord record = null;
+        playerRecords.toFirst();
+        while(playerRecords.hasAccess()){
+            if (playerRecords.getContent().player == player){
+                playerRecords.setContent(playerRecords.getContent().witherSent());
+                break;
             }
-            subgridRecords.next();
+            playerRecords.next();
         }
 
         // Check whether all players have sent their subgrids and the game grid is ready to be generated
-        subgridRecords.toFirst();
-        while(subgridRecords.hasAccess()){
-            if (subgridRecords.getContent().sentSubgrids == true) subgridRecords.next();
+        playerRecords.toFirst();
+        while(playerRecords.hasAccess()){
+            if (playerRecords.getContent().sentSubgrids == true) playerRecords.next();
             else return;
         }
 
+        // Call for creating a game grid and call for starting the game/ sending it to the clients
         Sector[][] gameGrid = createGameGrid();
         controller.startGame(gameGrid);
     }
 
     /**
-     * Generates a playable game grid by converting the received PreGameCell-subgrids into Sector-subgrids and distributing them randomly across the game grid.
+     * Generates a playable game grid by converting the received PreGameCell-subgrid-wrappers into Sector[][]-subgrids
+     * and distributing them randomly across the game grid.
      */
     private Sector[][] createGameGrid(){
         /*
         IDEE:
-        Es gibt je Subgrid ein Rechteck, dass 20% breiter und höher ist, als ein Subgrid.
+        Es gibt je Subgrid ein Rechteck (Slot), dass 20% breiter und höher ist, als ein Subgrid.
         Die Rechtecke werden im ganzen Grid gleichmäßig angeordnet, mit jeweils einem Sektor Abstand in alle Seiten.
-        Jedes Subgrid wird zufällig in eines der Rechtecke platziert.
-        Für das Platzieren gibt es eine eigene Methode, die die PreGameCells ausließt, die Schiffe erkennt und ins grid einfügt und den Rest als Wasser lässt.
-        Durch den Array receivedSubgrids iterieren und Daten konvertieren, bis alle Subgrids null sind.
-        Zum Schluss das game grid an alle Clients schicken und Game starten.
+        Jedes Subgrid wird zufällig in eines der Rechtecke mit einer zufälligen Verschiebung im Rechteck selbst platziert.
+        Die Subgrids werden vom Format SubgridWrapper(Player, List<PreGameCell>) in Sector[][] konvertiert. Dabei werden Schiffe platziert, der Rest mit Wasser befüllt.
+        Zum Schluss das gameGrid an alle Clients schicken und Game starten.
         */
 
-        // Anzahl der Rechtecke muss eine Quadratzahl sein, also nach oben auffüllen
-        int xAndYAmountOfRectangles = (int)(Math.sqrt(Config.SUBGRIDS_AMOUNT)) + 1;
-        int nextSquareNumber = (int)Math.pow(xAndYAmountOfRectangles,2);
-        int amountAddedSubgrids = nextSquareNumber - Config.SUBGRIDS_AMOUNT;
+        // Anzahl der Slot-Rechtecke muss eine Quadratzahl sein weil Spielfeld quadratisch sein soll, also Anzahl nach oben mit leeren Subgrids auffüllen
+        int slotsPerSide = (int)(Math.ceil(Math.sqrt(subgridCount)));
+        int totalSlots = (int)Math.pow(slotsPerSide,2);
+        int paddingSubgridCount = totalSlots - subgridCount;
 
         // Ggf. zusätzliche leere Subgrids einfügen
-        List<PreGameCell>[] subgridArray = new List[receivedSubgrids.length + amountAddedSubgrids];
-        for (int i = receivedSubgrids.length; i < subgridArray.length; i++){
-            subgridArray[i] = new List<PreGameCell>();
+        for (int i = 0; i < paddingSubgridCount; i++){
+            receivedSubgrids.append(new SubgridWrapper(null,new List<PreGameCell>()));
+            subgridsCount++;
         }
+
+        // Liste in Array umwandeln fürs leichtere Schuffeln
+        SubgridWrapper[] subgridArray = new SubgridWrapper[subgridsCount];
+        int index = 0;
+        receivedSubgrids.toFirst();
+        while (receivedSubgrids.hasAccess()){
+            subgridArray[index] = receivedSubgrids.getContent();
+            receivedSubgrids.next();
+        }
+        receivedSubgrids = null;
 
         // Subgrids schuffeln
         for (int i = subgridArray.length - 1; i > 0; i--){
             int j = ThreadLocalRandom.current().nextInt(0, i + 1);
-            List<PreGameCell> tmp = subgridArray[i];
+            SubgridWrapper tmp = subgridArray[i];
             subgridArray[i] = subgridArray[j];
             subgridArray[j] = tmp;
         }
 
-        // Array in Liste umwandeln, da einfacher Objekte rauszunehmen
-        List<List<PreGameCell>> subgridList = new List();
-        for (List<PreGameCell> subgrid : subgridArray) subgridList.append(subgrid);
-        subgridArray = null;
-
-        // Alle PreGameCell-Subgrids in Sector[][]-Subgrids konvertieren
-        List<Sector[][]> sectorSubgridList = new List();
-        subgridList.toFirst();
-        while(subgridList.hasAccess()){
-            sectorSubgridList.append(convertSubgrid(subgridList.getContent()));
-            subgridList.next();
-        }
-        subgridList = null;
-
         // Leeres gameGrid mit den richtigen Maßen erstellen
-        int rectangleWidth = (int)1.2 * Config.SUBGRID_WIDTH +1;
-        int rectangleHeight = (int)1.2 * Config.SUBGRID_HEIGHT +1;
-        int borderingEmptySectors = xAndYAmountOfRectangles -1;
+        int slotWidth = (int)(1.2 * subgridWidth) +1;
+        int slotHeight = (int)(1.2 * subgridHeight) +1;
+        int totalBorders = slotsPerSide -1; // Empty water-Sectors as borders between slots
 
-        int gameGridWidth = rectangleWidth * xAndYAmountOfRectangles + borderingEmptySectors;
-        int gameGridHeight = rectangleHeight * xAndYAmountOfRectangles + borderingEmptySectors;
+        int gameGridWidth = slotWidth * slotsPerSide + totalBorders;
+        int gameGridHeight = slotHeight * slotsPerSide + totalBorders;
 
         Sector[][] gameGrid = new Sector[gameGridWidth][gameGridHeight];
 
-        // Iterativ alle Rechtecke befüllen mit subgrids, wobei ihre Position im Rechteck random ist
+        // Alle Subgrids konvertieren und einfügen ins gameGrid
 
-        // TODO Befüllung implementieren
+        // jitter = Schwankung der Position im Slot für mehr Zufall
+        int maxJitterX = slotWidth - subgridWidth;   // Max. Verschiebung im Slot nach rechts
+        int maxJitterY = slotHeight - subgridHeight; // Max. Verschiebung im Slot nach unten
 
-        return new Sector[1][1]; // TODO return the correct game grid
+        for (int i = 0; i < subgridArray.length; i++) {
+            //Berechnung der Zeile und Spalte des Slots (Beispiel siehe Ende der Methode)
+            int slotCol = i % slotsPerSide;
+            int slotRow = i / slotsPerSide;
+
+            // Koordinaten des Slots im gameGrid je nach col und row
+            int slotStartX = slotCol * (slotWidth + 1);
+            int slotStartY = slotRow * (slotHeight + 1);
+
+            // Zufällige Verschiebung im Slot zwischen 0 und maxOffset einschließlich
+            int jitterX = ThreadLocalRandom.current().nextInt(maxJitterX + 1);
+            int jitterY = ThreadLocalRandom.current().nextInt(maxJitterY + 1);
+
+            // Koordinaten für den Subgrid: Koordinaten des Slots + zufällige Verschiebung im Slot
+            int subgridStartX = slotStartX + jitterX;
+            int subgridStartY = slotStartY + jitterY;
+
+            // Konvertierung des Subgrids von SubgridWrapper(Player, List<PreGameCell>) zu Sektor[][] und einfügen ins gameGrid
+            SubgridWrapper wrapper = subgridArray[i];
+            Sector[][] convertedSubgrid = convertSubgrid(wrapper);
+
+            for (int cellX = 0; cellX < convertedSubgrid.length; cellX++) {
+                for (int cellY = 0; cellY < convertedSubgrid[cellX].length; cellY++) {
+                    gameGrid[subgridStartX + cellX][subgridStartY + cellY] = convertedSubgrid[cellX][cellY];
+                }
+            }
+        }
+
+        return gameGrid;
+
+        /**
+         * BEISPIEL der Berechnung für slotCol & clotRow bei slotsPerSide = 3
+         * Format für Position des Slots: (slotCol,slotRow)
+         *
+         * mit i%3 und i/3 erhält man immer die richtige Spalte und Zeile
+         * slotRow wird durch den int-cast runtergerundet: z.B. i = 4, (int)4/3 = 1
+         *
+         * i = 0 -> (0%3,0/3) -> (0,0) (erster Slot)
+         * i = 2 -> (2%3,2/3) -> (2,0) (dritter Slot, Zeile zuende)
+         * i = 3 -> (3%3,3/3) -> (0,1) (vierter Slot, erster in Zeile 2)
+         */
     }
 
     /**
-     * Converts the PreGameCell-Subgrid to a Sector-Subgrid
-     * @return the converted subgrid, which can be used for the game grid
+     * Converts the subgrid from 'SubgridWrapper(Player, List<PreGameCell>)' to 'Sektor[][]'
+     * @return the converted subgrid, which can be inserted into the gameGrid
      */
-    private Sector[][] convertSubgrid(List<PreGameCell> list){
-        // TODO Konvertierung implementieren
+    private Sector[][] convertSubgrid(SubgridWrapper wrapper){
+        List<PreGameCell> list = wrapper.subgrid;
+        Sector[][] subgrid = new Sector[subgridWidth][subgridHeight];
 
-        return new Sector[1][1]; // TODO return the correct subgrid
+        if (!list.hasAccess()){ // Leeres Subgrid mit nur Wasser zurückgeben, weil Liste des Subgrids leer ist
+
+            for (int i = 0; i < subgridWidth; i++){
+                for (int j = 0; j < subgridHeight; j++){
+                    // TODO @Joshi texture = null für Wasser (?)
+                    subgrid[i][j] = new Sector(true);
+                }
+            }
+            return subgrid;
+        }
+
+        // Ansonsten Subgrid mit min. einem Schiff erstellen:
+
+        list.toFirst();
+        while(list.hasAccess()){
+            PreGameCell cell = list.getContent();
+
+            ShipType ship = cell.getShipType();
+            String texture = "";
+            switch(ship){
+                case ShipType.GUNSHIP -> texture = "g";
+                case ShipType.HELIPAD -> texture = "h";
+                case ShipType.DESTROYER -> texture = "d";
+                case ShipType.AIRCRAFT_CARRIER -> texture = "a";
+            }
+
+            int shipLength = ship.getCellTypes()[0].length;
+            for (int i = 1; i <= shipLength; i++){
+                boolean canLaunchPlanes = containsAny(ship.getCellTypes()[0], (byte) 5, (byte) 6, (byte) 7, (byte) 8);
+                boolean canLaunchMissiles = containsAny(ship.getCellTypes()[0], (byte) 3, (byte) 5, (byte) 6);
+                boolean canLaunchHelicopter = containsAny(ship.getCellTypes()[0], (byte) 2, (byte) 5, (byte) 7);
+                Sector newSector = new Sector(wrapper.player, true, texture+i, cell.getIsVertical(), canLaunchPlanes, canLaunchMissiles, canLaunchHelicopter);
+                subgrid[cell.getX()][cell.getY()] = newSector;
+            }
+            list.next();
+        }
+
+        // ALle restlichen mit Wasser füllen
+        for (int i = 0; i < subgridWidth; i++){
+            for (int j = 0; j < subgridHeight; j++){
+                // TODO @Joshi texture = null für Wasser (?)
+                if (subgrid[i][j] == null) subgrid[i][j] = new Sector(true);
+            }
+        }
+
+        return subgrid; // TODO return the correct subgrid
+    }
+
+    private boolean containsAny(byte[] row, byte... targets) {
+        for (byte b : row) {
+            for (byte t : targets) if (b == t) return true;
+        }
+        return false;
     }
 
 }
