@@ -25,6 +25,8 @@ public class GameManager {
 
     private int launchX, launchY;
     private int targetX, targetY;
+    private boolean won;
+    private boolean lost;
 
     public GameManager(Sector[][] grid) {
 
@@ -70,6 +72,7 @@ public class GameManager {
         System.out.println("Player " + ProgramController.Instance.getClient().getSelf().username() + " took turn");
         //TODO send turn to server (start point, end point, attackType, payloadType);
         byte payloadType = 0;
+        System.out.println("Attack sent on clientside");
         ProgramController.Instance.getClient().send(NetworkCode.CLIENT_TAKE_TURN, launchX, launchY, targetX, targetY, attack, payloadType);
         launchSector = null;
         targetSector = null;
@@ -122,10 +125,23 @@ public class GameManager {
     }
 
     public Attack getSelectedAttackType() {
+        if(selectedAttackType == null) return Attack.PRECISION_STRIKE;
         return selectedAttackType;
     }
 
     public void setSelectedAttackType(Attack selectedAttackType) {
         this.selectedAttackType = selectedAttackType;
+    }
+    public void lose(){
+        lost = true;
+    }
+    public void win(){
+        won = true;
+    }
+    public boolean isWon() {
+        return won;
+    }
+    public boolean isLost() {
+        return lost;
     }
 }

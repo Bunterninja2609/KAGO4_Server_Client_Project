@@ -36,7 +36,7 @@ public class AttackAnimation {
     }
     public void update(double dt) {
         timer += dt;
-        System.out.println("animationTime: " + timer + "s; lifetime: " + lifetime);
+        //System.out.println("animationTime: " + timer + "s; lifetime: " + lifetime);
         double dx = tx - sx;
         double dy = ty - sy;
         if(timer <= lifetime) {

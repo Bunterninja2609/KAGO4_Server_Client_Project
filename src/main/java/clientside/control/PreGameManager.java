@@ -58,24 +58,31 @@ public class PreGameManager {
         y = Math.clamp(y, 0, subgridHeight-1);
 
         PreGameCell cell = findCell(subgridIndex, x, y);
+        // Adding a new cell
         if (cell == null){
-            // Adding a new cell
-            PreGameCell newCell = new PreGameCell(x, y, shipType, isVertical);
-            if (subgrids == null) subgrids = new List[subgridAmount];
-            if (subgrids[subgridIndex] == null) subgrids[subgridIndex] = new List();
-            subgrids[subgridIndex].append(newCell);
+            if(getAvailableShips(shipType) > 0){
+                PreGameCell newCell = new PreGameCell(x, y, shipType, isVertical);
+                if (subgrids == null) subgrids = new List[subgridAmount];
+                if (subgrids[subgridIndex] == null) subgrids[subgridIndex] = new List();
+                subgrids[subgridIndex].append(newCell);
+
+                switch(shipType){
+                    case ShipType.DESTROYER -> destroyersCounter--;
+                    case ShipType.HELIPAD -> helipadCounter--;
+                    case ShipType.GUNSHIP -> gunshipCounter--;
+                    case ShipType.AIRCRAFT_CARRIER -> aircraft_carrierCounter--;
+                }
+            }
+
+
+
         } else {
             // Update cell's data
             cell.setShipType(shipType);
             cell.setIsVertical(isVertical);
         }
 
-        switch(shipType){
-            case ShipType.DESTROYER -> destroyersCounter--;
-            case ShipType.HELIPAD -> helipadCounter--;
-            case ShipType.GUNSHIP -> gunshipCounter--;
-            case ShipType.AIRCRAFT_CARRIER -> aircraft_carrierCounter--;
-        }
+
     }
 
     public void deleteCell(int subgridIndex, int x, int y){
@@ -87,6 +94,12 @@ public class PreGameManager {
         subgrid.toFirst();
         while (subgrid.hasAccess()){
             if (subgrid.getContent().getX() == x && subgrid.getContent().getY() == y) {
+                switch(subgrid.getContent().getShipType()){
+                    case ShipType.DESTROYER -> destroyersCounter++;
+                    case ShipType.HELIPAD -> helipadCounter++;
+                    case ShipType.GUNSHIP -> gunshipCounter++;
+                    case ShipType.AIRCRAFT_CARRIER -> aircraft_carrierCounter++;
+                }
                 subgrid.remove();
                 break;
             }

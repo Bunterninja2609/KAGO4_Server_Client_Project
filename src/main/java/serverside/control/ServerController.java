@@ -61,6 +61,7 @@ public class ServerController {
      */
     public void updateProgram(double dt){
         timer += dt;
+        if(gameManager != null) gameManager.update(dt);
         if(timer > 3 && !preGameHasLaunched) startPreGame(
                 Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT,
                 Config.DESTROYERS_AMOUNT, Config.HELIPAD_AMOUNT, Config.GUNSHIP_AMOUNT, Config.AIRCRAFT_CARRIER_AMOUNT

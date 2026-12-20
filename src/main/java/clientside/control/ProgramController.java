@@ -98,11 +98,14 @@ public class ProgramController {
         System.out.println("Starting game (Client)");
         gameManager = new GameManager(grid);
         preGameManager = null;
+
         battleGridRepresentation = new BattleGridRepresentation(grid, 32, 0,0);
         viewController.draw(battleGridRepresentation);
         viewController.register(battleGridRepresentation);
         viewController.removeInteractable(clientPregameUI);
         viewController.removeDrawable(clientPregameUI);
+        viewController.removeInteractable(subgridRepresentation);
+        viewController.removeDrawable(subgridRepresentation);
         viewController.draw(clientUI);
         viewController.register(clientUI);
     }

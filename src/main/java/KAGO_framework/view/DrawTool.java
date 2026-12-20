@@ -391,11 +391,11 @@ public class DrawTool {
             if (graphics2D!= null){
                 AffineTransform transform = new AffineTransform();
 
-                transform.translate(x - width/bI.getWidth() ,y);
+                transform.translate(x, y + width);
                 if(width/bI.getWidth() > 0 && height/bI.getHeight() > 0) {
                     transform.scale(width/bI.getWidth(), height/bI.getHeight());
                 }
-                transform.rotate( Math.toRadians(90), 0, 0);
+                transform.rotate( Math.toRadians(-90), 0, 0);
                 graphics2D.drawImage(bI, transform, null);
             }
         }else{

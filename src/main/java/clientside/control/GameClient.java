@@ -70,6 +70,14 @@ public class GameClient extends ClientNetworkHandler {
             case SERVER_ANIMATE_ATTACK -> ProgramController.Instance.getBattleGridRepresentation().startPayloadAnimation(response.get(0), response.get(1), response.get(2), response.get(3), response.get(4), response.get(5));
             case SERVER_SET_TURN -> ProgramController.Instance.getGameManager().setPlayerAtTurn(response.get(0));
             case SERVER_START_GAME -> ProgramController.Instance.startGame(response.get(0));
+            case SERVER_WON_GAME -> {
+                System.out.println("[CLIENT] Game won! " + response.get(0));
+                ProgramController.Instance.getGameManager().win();
+            }
+            case SERVER_LOST_GAME -> {
+                System.out.println("[CLIENT] Lost game: " + response.get(0));
+                ProgramController.Instance.getGameManager().lose();
+            }
             default -> System.err.println("[CLIENT] Unhandled code " + response.code());
         }
     }

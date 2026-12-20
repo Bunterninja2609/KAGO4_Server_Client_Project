@@ -94,6 +94,8 @@ public class ConnectionWindow {
         SpinnerNumberModel model3 = new SpinnerNumberModel(10, 1, Integer.MAX_VALUE, 1);
         subgridWidthSpinner.setModel(model3);
 
+
+
         // --------- ↓ Von KI geschrieben Anfang ---------
 
         // Wenn sich Height ändert -> Width-Minimum anpassen
@@ -123,6 +125,16 @@ public class ConnectionWindow {
         });
 
         // --------- ↑ Von KI geschrieben Ende ---------
+
+
+        SpinnerNumberModel modelACC = new SpinnerNumberModel(1, 0, Integer.MAX_VALUE, 1);
+        AircraftCarrierInput = new JSpinner(modelACC);
+        SpinnerNumberModel modelD = new SpinnerNumberModel(2, 0, Integer.MAX_VALUE, 1);
+        DestroyerInput = new JSpinner(modelD);
+        SpinnerNumberModel modelH = new SpinnerNumberModel(3, 0, Integer.MAX_VALUE, 1);
+        HelipadInput = new JSpinner(modelH);
+        SpinnerNumberModel modelG = new SpinnerNumberModel(4, 0, Integer.MAX_VALUE, 1);
+        GunshipInput = new JSpinner(modelG);
 
     }
 

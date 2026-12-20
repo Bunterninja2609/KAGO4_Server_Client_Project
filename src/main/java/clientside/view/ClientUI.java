@@ -9,6 +9,7 @@ import general.Config;
 import general.model.Attack;
 import general.model.Player;
 import general.model.network.UserData;
+import general.view.Textures;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -25,6 +26,8 @@ public class ClientUI extends InteractiveGraphicalObject {
         debugDraw(drawTool, 10, 10);
         //drawPlayers(drawTool, 210, 10);
         drawWhosAtTurn(drawTool,width/2, 0);
+        drawLaunchTypes(drawTool, 10, 100, 64, 64);
+        drawGameStateOverlay(drawTool);
     }
     private void debugDraw(DrawTool drawTool, double x, double y) {
         double margin = 10;
@@ -81,6 +84,26 @@ public class ClientUI extends InteractiveGraphicalObject {
 
         }
     }
+
+    private void drawLaunchTypes(DrawTool drawTool, double x, double y, double indvWidth, double indvHeight) {
+        double margin = 10;
+        double border = 12;
+        drawTool.setCurrentColor(new Color(255, 0, 0));
+        if(ProgramController.Instance.getGameManager().getLaunchSector() != null){
+            if(ProgramController.Instance.getGameManager().getLaunchSector().canLaunchHelicopter()){
+                drawTool.drawImageToSize(Textures.INSTANCE.getHelicopterTexture(), x, y, indvWidth, indvHeight, 0);
+            }
+            if(ProgramController.Instance.getGameManager().getLaunchSector().canLaunchMissiles()){
+                drawTool.drawImageToSize(Textures.INSTANCE.getMissileTexture(), x + indvWidth + border, y, indvWidth, indvHeight, 0);
+            }
+            if (ProgramController.Instance.getGameManager().getLaunchSector().canLaunchPlanes()){
+                drawTool.drawImageToSize(Textures.INSTANCE.getPlaneTexture(), x + 2*indvWidth + border, y, indvWidth, indvHeight, 0);
+
+            }
+        }
+
+    }
+
     @Override
     public void keyPressed(int keyCode){
         if(ProgramController.Instance.getGameManager().isAtTurn()){
@@ -88,7 +111,9 @@ public class ClientUI extends InteractiveGraphicalObject {
                 ProgramController.Instance.getGameManager().chooseLaunchSector(null);
                 ProgramController.Instance.getGameManager().chooseTargetSector(null);
             }else if(keyCode == KeyEvent.VK_ENTER){
+                System.out.println("Attack pressed on clientside");
                 if(ProgramController.Instance.getGameManager().getLaunchSector() != null && ProgramController.Instance.getGameManager().getTargetSector() != null){
+                    System.out.println("Attack valid on clientside");
                     ProgramController.Instance.getGameManager().takeTurn(ProgramController.Instance.getGameManager().getSelectedAttackType());
                 }
             }else if(keyCode == KeyEvent.VK_1){
@@ -103,6 +128,21 @@ public class ClientUI extends InteractiveGraphicalObject {
                 ProgramController.Instance.getGameManager().setSelectedAttackType(Attack.NUKE);
             }
         }
+    }
+    public void drawGameStateOverlay(DrawTool drawTool) {
+        if(ProgramController.Instance.getGameManager().isLost()){
+            drawTool.setCurrentColor(new Color(217, 0, 0, 157));
+            drawTool.drawFilledRectangle(0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT);
+        }
+        if(ProgramController.Instance.getGameManager().isWon()){
+            drawTool.setCurrentColor(new Color(14, 217, 0, 157));
+            drawTool.drawFilledRectangle(0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT);
+        }
+        if(!ProgramController.Instance.getGameManager().isAtTurn()){
+            drawTool.setCurrentColor(new Color(0, 149, 255, 58));
+            drawTool.drawFilledRectangle(0, 0, Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT);
+        }
+
     }
 
 }

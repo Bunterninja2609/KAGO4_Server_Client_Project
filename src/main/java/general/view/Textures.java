@@ -76,7 +76,7 @@ public class Textures {
                 DrawTool.getNewImage("AttackAnimations/Missile 1.png"),
                 DrawTool.getNewImage("AttackAnimations/Missile 2.png"),
         };
-        planeTexture = DrawTool.getNewImage("AttackAnimations/Plane 0.png");
+        planeTexture = DrawTool.getNewImage("AttackAnimations/Plane.png");
         preGameTexture = DrawTool.getNewImage("PreGameUI.png");
 
         aircraftCarrierTexture = DrawTool.getNewImage("Ships/Aircraft Carrier.png");

@@ -116,15 +116,13 @@ public class Sector {
     }
 
     public void draw(DrawTool dt, double x, double y, double tileSize) {
-
+        dt.setLineWidth((int)(tileSize/32));
         //dt.drawRectangle(x, y, tileSize);
         dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize, 0);
 
         dt.setCurrentColor(new Color(31, 122, 255));
         dt.drawRectangle(x, y, tileSize, tileSize);
-        if(hit){//&& !destroyed && isShip){
-            dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize, 0);
-        }
+
         if(!visible){
             dt.setCurrentColor(new Color(70, 75, 82, 110));
             dt.drawFilledRectangle(x, y, tileSize, tileSize);
@@ -140,6 +138,17 @@ public class Sector {
                 );
                 */
                 dt.drawImageToMaybeFlipped(dText, (int)x, (int)y, tileSize, tileSize, !isVertical);
+            }
+        }
+        if(hit){//&& !destroyed && isShip){
+            if(isShip){
+                dt.drawImageToSize(Textures.INSTANCE.getFireTexture(), (int)x, (int)y, tileSize, tileSize, 0);
+            }
+            else{
+                dt.setCurrentColor(new Color(255, 255, 255, 176));
+                dt.setLineWidth((int)(tileSize/16));
+                dt.drawCircle(x + tileSize/2, y + tileSize/2, tileSize/2-tileSize/16);
+                dt.drawFilledCircle(x + tileSize/2, y + tileSize/2, tileSize/4);
             }
         }
 
