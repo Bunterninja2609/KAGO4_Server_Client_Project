@@ -32,7 +32,7 @@ public class Sector {
         this.canLaunchPlanes = canLaunchPlanes;
         this.canLaunchMissiles = canLaunchMissiles;
         this.canLaunchHelicopter = canLaunchHelicopter;
-        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) { // TODO mögliche Fehlerquelle bei Instanziierung im Client (?)
+        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) { // TODO @Joshi mögliche Fehlerquelle bei Instanziierung im Client (?)
             visible = true;
         }
     }
@@ -132,7 +132,7 @@ public class Sector {
                         dText,
                         (int)x, (int)y,
                         isVertical ? -90 : 0,
-                        tileSize/dText.getWidth(), tileSize/dText.getHeight() // TODO @Joshi: so richtig?
+                        tileSize/dText.getWidth(), tileSize/dText.getHeight() // TODO @Joshi: so richtig, bei transformed?
                 );
             }
         }

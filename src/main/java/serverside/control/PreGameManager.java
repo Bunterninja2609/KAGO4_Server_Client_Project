@@ -137,6 +137,8 @@ public class PreGameManager {
 
         // Alle Subgrids konvertieren und einfügen ins gameGrid
 
+        // --------- ↓ Mit KI verbessert Anfang ---------
+
         // jitter = Schwankung der Position im Slot für mehr Zufall
         int maxJitterX = slotWidth - subgridWidth;   // Max. Verschiebung im Slot nach rechts
         int maxJitterY = slotHeight - subgridHeight; // Max. Verschiebung im Slot nach unten
@@ -168,6 +170,8 @@ public class PreGameManager {
                 }
             }
         }
+
+        // --------- ↑ Mit KI verbessert Ende ---------
 
         return gameGrid;
 
@@ -237,7 +241,7 @@ public class PreGameManager {
             }
         }
 
-        return subgrid; // TODO return the correct subgrid
+        return subgrid;
     }
 
     private boolean containsAny(byte[] row, byte... targets) {

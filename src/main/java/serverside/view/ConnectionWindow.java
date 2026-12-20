@@ -28,7 +28,7 @@ public class ConnectionWindow {
     private JSpinner GunboatInput;
     private JSpinner subgridsPerPlayerSpinner;
     private JSpinner subgridHeightSpinner;
-    private JSpinner subgridsWidthSpinner;
+    private JSpinner subgridWidthSpinner;
 
     private JTextField playerNameInput;
     private JTextField sendMessage;
@@ -44,6 +44,7 @@ public class ConnectionWindow {
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);
         }
+
         //Joining as Server
         startButton.addActionListener(new ActionListener() {
             @Override
@@ -65,6 +66,7 @@ public class ConnectionWindow {
                 //client = new GameClient(serverIpDisplay.getText(), Integer.parseInt(serverPortSelection.getText().trim()));
             }
         });
+
         //Joining as Client
         joinButton.addActionListener(new ActionListener() {
             @Override
@@ -80,12 +82,54 @@ public class ConnectionWindow {
                 //client = new GameClient(clientIpInputField.getText().trim() ,Integer.parseInt(clientPortField.getText().trim()));
             }
         });
+
+        // Min. values
+        SpinnerNumberModel model1 = new SpinnerNumberModel(1, 1, 5, 1);
+        subgridsPerPlayerSpinner.setModel(model1);
+
+        // Startwert height = 1 (< 5), daher muss width anfangs mindestens 5 sein
+        SpinnerNumberModel model2 = new SpinnerNumberModel(1, 1, Integer.MAX_VALUE, 1);
+        subgridHeightSpinner.setModel(model2);
+
+        SpinnerNumberModel model3 = new SpinnerNumberModel(5, 5, Integer.MAX_VALUE, 1);
+        subgridWidthSpinner.setModel(model3);
+
+        // --------- ↓ Von KI geschrieben Anfang ---------
+
+        // Wenn sich Height ändert -> Width-Minimum anpassen
+        subgridHeightSpinner.addChangeListener(e -> {
+            int height = (int) model2.getValue();
+            if (height < 5) {
+                model3.setMinimum(5);
+                if ((int) model3.getValue() < 5) {
+                    model3.setValue(5);
+                }
+            } else {
+                model3.setMinimum(1);
+            }
+        });
+
+        // Wenn sich Width ändert -> Height-Minimum anpassen
+        subgridWidthSpinner.addChangeListener(e -> {
+            int width = (int) model3.getValue();
+            if (width < 5) {
+                model2.setMinimum(5);
+                if ((int) model2.getValue() < 5) {
+                    model2.setValue(5);
+                }
+            } else {
+                model2.setMinimum(1);
+            }
+        });
+
+        // --------- ↑ Von KI geschrieben Ende ---------
+
     }
 
     private void configurePreGameSettings(){
         Config.SUBGRIDS_AMOUNT = (int)subgridsPerPlayerSpinner.getValue();
         Config.SUBGRID_HEIGHT = (int)subgridHeightSpinner.getValue();
-        Config.SUBGRID_WIDTH = (int)subgridsWidthSpinner.getValue();
+        Config.SUBGRID_WIDTH = (int) subgridWidthSpinner.getValue();
 
         Config.DESTROYERS_AMOUNT = (int)DestroyerInput.getValue();
         Config.HELIPAD_AMOUNT = (int)HelipadInput.getValue();
