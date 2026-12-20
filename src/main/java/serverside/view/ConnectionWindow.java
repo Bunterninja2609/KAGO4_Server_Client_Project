@@ -88,10 +88,10 @@ public class ConnectionWindow {
         subgridsPerPlayerSpinner.setModel(model1);
 
         // Startwert height = 1 (< 5), daher muss width anfangs mindestens 5 sein
-        SpinnerNumberModel model2 = new SpinnerNumberModel(1, 1, Integer.MAX_VALUE, 1);
+        SpinnerNumberModel model2 = new SpinnerNumberModel(10, 5, Integer.MAX_VALUE, 1);
         subgridHeightSpinner.setModel(model2);
 
-        SpinnerNumberModel model3 = new SpinnerNumberModel(5, 5, Integer.MAX_VALUE, 1);
+        SpinnerNumberModel model3 = new SpinnerNumberModel(10, 1, Integer.MAX_VALUE, 1);
         subgridWidthSpinner.setModel(model3);
 
         // --------- ↓ Von KI geschrieben Anfang ---------
