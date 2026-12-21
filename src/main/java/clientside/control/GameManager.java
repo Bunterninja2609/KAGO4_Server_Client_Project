@@ -125,6 +125,8 @@ public class GameManager {
         this.playerAtTurn = player;
         if(UserData.of(playerAtTurn).id() == ProgramController.Instance.getClient().getSelf().id()){
             isAtTurn = true;
+        }else {
+            isAtTurn = false;
         }
     }
     public Player getPlayerAtTurn() {
