@@ -8,6 +8,7 @@ import clientside.control.ProgramController;
 import general.Config;
 import general.model.Attack;
 import general.model.Player;
+import general.model.Sector;
 import general.model.network.UserData;
 import general.view.Textures;
 
@@ -26,8 +27,10 @@ public class ClientUI extends InteractiveGraphicalObject {
         debugDraw(drawTool, 10, 10);
         //drawPlayers(drawTool, 210, 10);
         drawWhosAtTurn(drawTool,width/2, 0);
-        drawLaunchTypes(drawTool, 10, 100, 64, 64);
+        drawLaunchTypes(drawTool, 10, 100, 32, 32);
+        drawAttacks(drawTool, 10, 132);
         drawGameStateOverlay(drawTool);
+
     }
     private void debugDraw(DrawTool drawTool, double x, double y) {
         double margin = 10;
@@ -75,13 +78,26 @@ public class ClientUI extends InteractiveGraphicalObject {
         }
     }
     private void drawAttacks(DrawTool drawTool, double x, double y) {
-        double margin = 10;
-        double lineHeight = 12;
+        double margin = 4;
+        double lineHeight = 14;
+        Sector l = ProgramController.Instance.getGameManager().getLaunchSector();
+        if(l == null)return;
+        boolean missile = l.canLaunchMissiles();
+        boolean helicopter = l.canLaunchHelicopter();
+        boolean plane = l.canLaunchPlanes();
         drawTool.setCurrentColor(new Color(44, 83, 122));
         drawTool.drawRectangle(x, y, 200, margin * 2 + lineHeight * 4);
         int i = 0;
         for(Attack a : Attack.values()){
 
+                boolean canLaunch = (a.isUsesMissile() && missile) || (helicopter  && a.isUsesHelicopter()) || (plane && a.isUsesPlane());
+                if(canLaunch){
+                    drawTool.setCurrentColor(new Color(124, 124, 124, 197));
+                    drawTool.drawFilledRectangle(x, y + (lineHeight + margin)*i, 200, lineHeight);
+                    drawTool.setCurrentColor(new Color(0, 0, 0, 255));
+                    drawTool.drawText(x, y + (lineHeight + margin)*i + lineHeight, "Press " + a.getKeyToPress() + " to select " + a.getName());
+                    i++;
+                }
         }
     }
 

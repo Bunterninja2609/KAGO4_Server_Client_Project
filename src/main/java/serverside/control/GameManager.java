@@ -96,7 +96,7 @@ public class GameManager {
     public void takeTurn(int fromX, int fromY, int toX, int toY, Attack attack, byte payloadType) {
         if(attackTimer == -1){
             System.out.println("[Server] turn has been taken");
-            boolean launchSectorHasAbilities = (!attack.isUsesHelicopter() || battleGrid[fromX][fromY].canLaunchHelicopter() && !attack.isUsesPlane() || battleGrid[fromX][fromY].canLaunchPlanes());
+            boolean launchSectorHasAbilities = (attack.isUsesHelicopter() && battleGrid[fromX][fromY].canLaunchHelicopter()) || (attack.isUsesPlane() && battleGrid[fromX][fromY].canLaunchPlanes()) ||  (attack.isUsesMissile() && battleGrid[fromX][fromY].canLaunchMissiles());
             boolean launchSectorIsNotHit = !battleGrid[fromX][fromY].isHit();
             if(launchSectorHasAbilities && launchSectorIsNotHit) {
                 System.out.println("[Server] found turn to be valid");

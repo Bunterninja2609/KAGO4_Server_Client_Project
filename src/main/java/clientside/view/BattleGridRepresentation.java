@@ -156,9 +156,15 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
                     ProgramController.Instance.getGameManager().chooseLaunchSector(sector);
                     ProgramController.Instance.getGameManager().chooseLaunchCoords(sx, sy);
                 }else{
-                    ProgramController.Instance.getGameManager().chooseTargetSector(sector);
-                    ProgramController.Instance.getGameManager().chooseTargetCoords(sx, sy);
+                    if(ProgramController.Instance.getGameManager().getLaunchSector() == sector){
+                        ProgramController.Instance.getGameManager().chooseLaunchSector(null);
+                    }else{
+                        ProgramController.Instance.getGameManager().chooseTargetSector(sector);
+                        ProgramController.Instance.getGameManager().chooseTargetCoords(sx, sy);
+                    }
+
                 }
+
             }
         }
     }

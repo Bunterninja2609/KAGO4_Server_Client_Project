@@ -44,7 +44,8 @@ public enum NetworkCode {
     // parameter: player now at turn
     SERVER_SET_TURN(0x33, NetworkCodeType.SERVER_TO_CLIENT, Player.class),
     SERVER_LOST_GAME(0x34, NetworkCodeType.SERVER_TO_CLIENT, String.class),
-    SERVER_WON_GAME(0x35, NetworkCodeType.SERVER_TO_CLIENT, String.class),;
+    SERVER_WON_GAME(0x35, NetworkCodeType.SERVER_TO_CLIENT, String.class),
+    SERVER_CHANGE_BUDGET(0x36, NetworkCodeType.SERVER_TO_CLIENT, Integer.class),;
     public static final String DENIED_INVALID_USERNAME = "Eindeutigen Username eingeben";
     public static final String DENIED_USERNAME_TAKEN = "Anderen Username wählen";
 

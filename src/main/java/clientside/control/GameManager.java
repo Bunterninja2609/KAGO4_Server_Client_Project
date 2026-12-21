@@ -144,4 +144,5 @@ public class GameManager {
     public boolean isLost() {
         return lost;
     }
+
 }
