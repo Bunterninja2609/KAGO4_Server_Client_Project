@@ -31,10 +31,7 @@ public class GameManager {
         ServerController.Instance.getServer().sendToPlayers(NetworkCode.SERVER_SET_TURN, pPlayer);
         System.out.println("[Server] Player " + pPlayer.getName() + " at turn");
 
-        players.next();
-        if(!players.hasAccess()){
-            players.toFirst();
-        }
+
     }
     public void hit(int x, int y) {
         x = Math.clamp(x, 0, battleGrid.length - 1);
@@ -49,6 +46,17 @@ public class GameManager {
             attackTimer += dt;
         }
         if(attackTimer > attackTime){
+            players.toFirst();
+            while (players.hasAccess()){
+                if(playerAtTurn == players.getContent()){
+                    break;
+                }
+                players.next();
+            }
+            players.next();
+            if(!players.hasAccess()){
+                players.toFirst();
+            }
             startRound(players.getContent());
             attackTimer = -1;
         }
@@ -120,14 +128,18 @@ public class GameManager {
         for(int i = 0; i < lost.length; i++) {
             if (lost[i]) {
                 System.out.println("[Server] Player " + i + " lost");
-                String ip = getPlayerById(i).getIP();
-                int port = getPlayerById(i).getPort();
-                ServerController.Instance.getServer().send(ip, port, NetworkCode.SERVER_LOST_GAME, "You lost this battle!");
-                players.remove();
+                if(getPlayerById(i) != null){
+                    String ip = getPlayerById(i).getIP();
+                    int port = getPlayerById(i).getPort();
+                    ServerController.Instance.getServer().send(ip, port, NetworkCode.SERVER_LOST_GAME, "You lost this battle!");
+                    players.remove();
+                }
+
             } else {
                 System.out.println("[Server] Player " + i + " not lost");
             }
         }
+        players.toFirst();
         int i = 0;
         while (players.hasAccess()){
             i++;

@@ -100,9 +100,9 @@ public class PreGameManager {
         */
 
         // Anzahl der Slot-Rechtecke muss eine Quadratzahl sein weil Spielfeld quadratisch sein soll, also Anzahl nach oben mit leeren Subgrids auffüllen
-        int slotsPerSide = (int)(Math.ceil(Math.sqrt(subgridAmount)));
-        int totalSlots = (int)Math.pow(slotsPerSide,2);
-        int paddingSubgridCount = totalSlots - subgridAmount;
+        int slotsPerSide = (int) Math.ceil(Math.sqrt(subgridsCounter));
+        int totalSlots = (int) Math.pow(slotsPerSide, 2);
+        int paddingSubgridCount = totalSlots - subgridsCounter;
 
         // Ggf. zusätzliche leere Subgrids einfügen
         for (int i = 0; i < paddingSubgridCount; i++){
@@ -151,25 +151,26 @@ public class PreGameManager {
             //Berechnung der Zeile und Spalte des Slots (Beispiel siehe Ende der Methode)
             int slotCol = i % slotsPerSide;
             int slotRow = i / slotsPerSide;
-
+            System.out.println("slot col and row: " + slotCol + " " + slotRow);
             // Koordinaten des Slots im gameGrid je nach col und row
             int slotStartX = slotCol * (slotWidth + 1);
             int slotStartY = slotRow * (slotHeight + 1);
-
+            System.out.println("slot start: " + slotStartX + " " + slotStartY);
             // Zufällige Verschiebung im Slot zwischen 0 und maxOffset einschließlich
             int jitterX = ThreadLocalRandom.current().nextInt(maxJitterX + 1);
             int jitterY = ThreadLocalRandom.current().nextInt(maxJitterY + 1);
-
+            System.out.println("jitter: " + jitterX + " " + jitterY);
             // Koordinaten für den Subgrid: Koordinaten des Slots + zufällige Verschiebung im Slot
             int subgridStartX = slotStartX + jitterX;
             int subgridStartY = slotStartY + jitterY;
-
+            System.out.println("subgridstart: " +subgridStartX + " " + subgridStartY);
             // Konvertierung des Subgrids von SubgridWrapper(Player, List<PreGameCell>) zu Sector[][] und einfügen ins gameGrid
             SubgridWrapper wrapper = subgridArray[i];
             Sector[][] convertedSubgrid = convertSubgrid(wrapper);
 
             for (int cellX = 0; cellX < convertedSubgrid.length; cellX++) {
                 for (int cellY = 0; cellY < convertedSubgrid[cellX].length; cellY++) {
+                    System.out.println("cellX: " + cellX + " cellY: " + cellY);
                     gameGrid[subgridStartX + cellX][subgridStartY + cellY] = convertedSubgrid[cellX][cellY];
                 }
             }

@@ -22,6 +22,8 @@ public class Sector {
     private boolean canLaunchHelicopter;
 
     public Sector(Player player, boolean isShip, String texture, boolean isVertical, boolean canLaunchPlanes, boolean canLaunchMissiles, boolean canLaunchHelicopter) {
+        if(player != null) System.out.println("[Sector] PlayerID " + player.getiD());
+        if(player != null) System.out.println("[Sector] PlayerID from self " + ProgramController.Instance.getClient().getSelf().id());
         this.player = player;
         this.hit = false;
         this.destroyed = false;
@@ -32,10 +34,7 @@ public class Sector {
         this.canLaunchPlanes = canLaunchPlanes;
         this.canLaunchMissiles = canLaunchMissiles;
         this.canLaunchHelicopter = canLaunchHelicopter;
-        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) {
 
-            visible = true;
-        }
     }
     public Sector() {
 
@@ -116,6 +115,10 @@ public class Sector {
     }
 
     public void draw(DrawTool dt, double x, double y, double tileSize) {
+        if (player != null && player.getiD() == ProgramController.Instance.getClient().getSelf().id()) {
+
+            visible = true;
+        }
         dt.setLineWidth((int)(tileSize/32));
         //dt.drawRectangle(x, y, tileSize);
         dt.drawImageToSize(Textures.INSTANCE.getWaterTexture(), (int)x, (int)y, tileSize, tileSize, 0);

@@ -151,6 +151,7 @@ public class ConnectionWindow {
 
     private void displayServerIP() throws UnknownHostException {
         serverIpDisplay.setText(InetAddress.getLocalHost().getHostAddress());
+        clientIpInputField.setText(InetAddress.getLocalHost().getHostAddress());
     }
 
     public JPanel getMainPane() {
