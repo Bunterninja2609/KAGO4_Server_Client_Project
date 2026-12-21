@@ -96,6 +96,7 @@ public class BattleGridRepresentation extends InteractiveGraphicalObject {
                 }
             }
         }
+        drawTool.setLineWidth((int)(tileSize/3));
         drawTool.setCurrentColor(new Color(255, 0, 0, 255));
         if(lx1 != -10e20 && lx2 != -10e20 && ly1 != -10e20 && ly2 != -10e20){
             drawTool.drawLine(lx1, ly1, lx2, ly2);

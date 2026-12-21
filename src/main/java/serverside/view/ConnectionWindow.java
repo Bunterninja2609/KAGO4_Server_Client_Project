@@ -2,6 +2,7 @@ package serverside.view;
 
 import KAGO_framework.control.MainController;
 import general.Config;
+import serverside.control.ServerController;
 
 
 import javax.swing.*;
@@ -36,6 +37,7 @@ public class ConnectionWindow {
     private JTextField hostNameInput;
     private JSpinner startingBudget;
     private JSpinner budgetPerRoundInput;
+    private JButton launchButton;
 
     public ConnectionWindow(){
 
@@ -136,6 +138,15 @@ public class ConnectionWindow {
         SpinnerNumberModel modelG = new SpinnerNumberModel(4, 0, Integer.MAX_VALUE, 1);
         GunshipInput = new JSpinner(modelG);
 
+        launchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ServerController.Instance.startPreGame(
+                        Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT,
+                        Config.DESTROYERS_AMOUNT, Config.HELIPAD_AMOUNT, Config.GUNSHIP_AMOUNT, Config.AIRCRAFT_CARRIER_AMOUNT
+                );
+            }
+        });
     }
 
     private void configurePreGameSettings(){

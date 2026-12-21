@@ -123,8 +123,6 @@ public class GameManager {
                 }
             }
         }
-
-
         for(int i = 0; i < lost.length; i++) {
             if (lost[i]) {
                 System.out.println("[Server] Player " + i + " lost");

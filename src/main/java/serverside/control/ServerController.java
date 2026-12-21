@@ -62,10 +62,13 @@ public class ServerController {
     public void updateProgram(double dt){
         timer += dt;
         if(gameManager != null) gameManager.update(dt);
+        /*
         if(timer > 10 && !preGameHasLaunched) startPreGame(
                 Config.SUBGRIDS_AMOUNT,Config.SUBGRID_WIDTH,Config.SUBGRID_HEIGHT,
                 Config.DESTROYERS_AMOUNT, Config.HELIPAD_AMOUNT, Config.GUNSHIP_AMOUNT, Config.AIRCRAFT_CARRIER_AMOUNT
         );
+        */
+
     }
 
     public void startPreGame(int subgridAmount, int subgridWidth, int subgridHeight, int destroyers, int helipdad, int gunship, int aircraft_carrier) {
