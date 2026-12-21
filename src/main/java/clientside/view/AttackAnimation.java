@@ -53,8 +53,11 @@ public class AttackAnimation {
                 case 2 -> Textures.INSTANCE.getPlaneTexture();
                 default -> Textures.INSTANCE.getFireTexture();
             };
+            double dx = tx - sx;
+            double dy = ty - sy;
+            double r = Math.toDegrees(Math.atan2(dy, dx));
 
-            drawTool.drawImageToSize(image, (cx - ox) * tilesize, (cy - oy) * tilesize, tilesize, tilesize, 0);
+            drawTool.drawImageToSize(image, (cx - ox) * tilesize, (cy - oy) * tilesize, tilesize, tilesize, r-90);
         }
     }
     public boolean isFinished() {

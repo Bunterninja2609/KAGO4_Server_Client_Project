@@ -73,6 +73,13 @@ public class GameManager {
         //TODO send turn to server (start point, end point, attackType, payloadType);
         byte payloadType = 0;
         System.out.println("Attack sent on clientside");
+        if(launchSector.canLaunchHelicopter() && attack.isUsesHelicopter()){
+            payloadType = 0;
+        } else if (launchSector.canLaunchMissiles() && attack.isUsesMissile()) {
+            payloadType = 1;
+        }else {
+            payloadType = 2;
+        }
         ProgramController.Instance.getClient().send(NetworkCode.CLIENT_TAKE_TURN, launchX, launchY, targetX, targetY, attack, payloadType);
         launchSector = null;
         targetSector = null;
